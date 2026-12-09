@@ -1,0 +1,26 @@
+from opel_decode.i18n import translate, EN, LANGUAGES
+
+def test_language_catalog():
+    assert set(LANGUAGES)=={"de","en"}
+    assert len(EN)>=280
+    assert translate("Aktivieren","en")=="Enable"
+    assert translate("Aktivieren","de")=="Aktivieren"
+    assert translate("Engine RPM","de")=="Motordrehzahl"
+    assert translate("Schreiben gesperrt: Das firmware-spezifische UDD-Profil und ein geprüfter Wiederherstellungsweg fehlen.","en").startswith("Writing locked")
+
+def test_protocol_and_unknown_values_preserved():
+    for value in ("22 F188","F188","0x00","performance","enabled","sha256",None,123):
+        assert translate(value,"en")==value
+        assert translate(value,"de")==value
+
+def test_streamlit_language_switch():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    assert not app.exception
+    app.sidebar.radio(key="workspace_id").set_value("Über das Tool").run()
+    assert any(h.value=="Über Opel Decode Studio" for h in app.header)
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception
+    assert any(h.value=="About Opel Decode Studio" for h in app.header)
+    assert app.sidebar.radio(key="workspace_id").value=="Über das Tool"
