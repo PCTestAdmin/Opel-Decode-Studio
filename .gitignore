@@ -39,3 +39,10 @@ ipc_gesture_analysis.json
 
 can_flight_recorder.json
 flight_signal.csv
+
+steering_button_candidates.json
+rest_a.log
+rest_b.log
+rest_c.log
+press_a.log
+press_b.log
