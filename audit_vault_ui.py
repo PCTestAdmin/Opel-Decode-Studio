@@ -31,7 +31,7 @@ def render_audit_vault():
             if requested:
                 blockers=v._validate_baseline(base,requested)
                 for reason in blockers:
-                    st.warning(reason)
+                    st.warning(t(reason))
             confirmed=st.checkbox(t("Originaldaten stammen aus der angegebenen Quelle; sie werden unverändert archiviert."),key="vault_confirm")
             if st.button(t("Original und Sollwerte dauerhaft sperren"),disabled=not (requested and confirmed),key="vault_create"):
                 cid=db.create(base,requested)
@@ -84,7 +84,7 @@ def render_audit_vault():
             db.append(cid,snap,r["head_sha256"])
             st.rerun()
     st.subheader(t("Änderungshistorie"))
-    st.dataframe(pd.DataFrame([{"Revision":e["seq"],"Zeit UTC":e["utc"],"Ereignis":e["kind"],
+    st.dataframe(pd.DataFrame([{"Revision":e["seq"],t("Zeit UTC"):e["utc"],t("Ereignis"):e["kind"],
                                 "SHA-256":e["sha256"]} for e in events]),hide_index=True)
     if r["comparison"]:
         relevant=[x for x in r["comparison"]["rows"] if x["feature"] in r["baseline"]["records"] or x["feature"] in r["latest"]["records"] or x["feature"] in r["requested"]]
@@ -95,7 +95,7 @@ def render_audit_vault():
         st.error(t("Rückgängig-Hinweise gesperrt: externer Kettenkopf nicht bestätigt."))
     elif r["rollback_blockers"]:
         for reason in r["rollback_blockers"]:
-            st.warning(reason)
+            st.warning(t(reason))
     elif r["rollback_hints"]:
         st.dataframe(pd.DataFrame(r["rollback_hints"]),hide_index=True)
         st.caption(t("Nur manuelle Prüfhilfe, keine Schreibfreigabe. Gleiche Hardware-/Software-Nummern beweisen nicht dieselbe physische Einheit."))
