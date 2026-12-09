@@ -1,4 +1,4 @@
-# ⚡ Opel Decode Studio 2.0
+# ⚡ Opel Decode Studio 2.1
 
 A local automotive data workbench for read-only diagnostics and binary forensics. **Python engine + Streamlit dashboard + CLI + standalone offline edition.**
 
@@ -16,6 +16,25 @@ python -m streamlit run app.py
 ```
 
 Open http://127.0.0.1:8501. The dashboard binds to localhost by default. Dependencies need internet access during installation; the tool processes files locally afterwards.
+
+## New in 2.1 – Instrument Cluster Lab
+
+- Virtual speedometer, RPM, coolant and fuel gauges with indicator states, from a recorded CAN log and a matching user-supplied DBC.
+- Seek by capture line, manually assign signals, view source lines and signal timelines; CSV/JSON export.
+- Decode complete single-DID UDS 62 identification responses: part number, hardware/software numbers and versions, serial number, VIN syntax. Printable ASCII candidates are explicitly not verified OEM interpretations.
+- Reassemble recorded identification messages from an explicitly selected response CAN ID, including ISO-TP multi-frame responses.
+- Read-only Tacho/EEPROM dump fingerprints, SHA-256, entropy chart, ASCII strings and aggregate comparison. No proprietary EEPROM layout, mileage reconstruction or adjustment, immobilizer/security access, or writes.
+- Synthetic example: select **Instrument Cluster Lab** in the Streamlit sidebar and enable the demo. Demo CAN IDs and DBC are NOT real Opel mappings.
+
+CLI:
+
+```sh
+opel-decode cluster-id "62 F187 44 45 4D 4F"
+opel-decode cluster-log examples/cluster_demo.log --response-id 456
+opel-decode cluster-dump authorized_dump.bin
+```
+
+UDS identifier names: [py-uds DID reference](https://uds.readthedocs.io/en/v5.0.0/pages/knowledge_base/did.html). DBC decoding: [cantools](https://cantools.readthedocs.io/en/stable/). Exact IPC signal layouts and ECU addresses require documentation for the specific model, year, platform and cluster. Only already captured or authorized data; no live bus traffic.
 
 ## Workspaces
 
