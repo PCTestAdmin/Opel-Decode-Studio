@@ -88,7 +88,7 @@ def compare(before,after,requested=None):
     keys=("F188","F189","F191")
     ia,ib=a["identity"],b["identity"]
     # Hardware/software differences block reversal recommendations.
-    identity_conflict=any(ia.get(k) and ib.get(k) and ia[k]!=ib[k] for k in keys)
+    identity_conflict=any(ia.get(k) and ib.get(k) and ia[k]!=ib[k] for k in set(ia)&set(ib))
     identity_match=all(len(ia.get(k,[]))==1 and ia[k]==ib.get(k) for k in keys)
     rows=[]
     reverse=[]
@@ -101,14 +101,14 @@ def compare(before,after,requested=None):
         raw_comparable=same_parameter and x["raw_value"] is not None and y["raw_value"] is not None
         raw_changed=raw_comparable and x["raw_value"]!=y["raw_value"]
         state_changed=known and x["state"]!=y["state"]
-        change="changed" if state_changed or raw_changed else "unchanged" if known else "unknown"
+        change="changed" if state_changed or raw_changed else "unchanged" if known and (raw_comparable or (x["parameter"] is None and y["parameter"] is None)) else "unknown"
         outcome=("not_requested" if desired is None else "unknown" if y["state"] not in ("enabled","disabled") else
                  "observed_as_requested" if y["state"]==desired else "not_as_requested")
         row={"feature":feature,"label":menu_studio.CATALOG[feature][0],
              "before":x["state"],"desired":desired,"after":y["state"],
              "before_parameter":x["parameter"],"after_parameter":y["parameter"],
              "before_raw":x["raw_value"],"after_raw":y["raw_value"],
-             "change":change,"outcome":outcome,"unrequested_change":change=="changed" and desired is None}
+             "change":change,"raw_comparable":raw_comparable,"outcome":outcome,"unrequested_change":bool(requested) and change=="changed" and desired is None}
         rows.append(row)
         if change=="changed" and known and not identity_conflict:
             reverse.append({"feature":feature,"label":row["label"],"restore_state":x["state"],
