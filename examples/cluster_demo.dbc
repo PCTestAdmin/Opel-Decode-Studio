@@ -1,0 +1,13 @@
+VERSION "Synthetic instrument cluster demo; NOT Opel"
+NS_ :
+BS_:
+BU_: DemoECU DemoCluster
+BO_ 291 SyntheticGauges: 8 DemoECU
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|655.35] "km/h" DemoCluster
+ SG_ EngineRPM : 16|16@1+ (0.25,0) [0|16383.75] "rpm" DemoCluster
+ SG_ Coolant : 32|8@1+ (1,-40) [-40|215] "degC" DemoCluster
+ SG_ Fuel : 40|8@1+ (0.5,0) [0|100] "%" DemoCluster
+ SG_ LeftIndicator : 48|1@1+ (1,0) [0|1] "" DemoCluster
+ SG_ RightIndicator : 49|1@1+ (1,0) [0|1] "" DemoCluster
+ SG_ HighBeam : 50|1@1+ (1,0) [0|1] "" DemoCluster
+ SG_ MIL : 51|1@1+ (1,0) [0|1] "" DemoCluster
