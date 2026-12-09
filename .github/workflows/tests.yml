@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ".[gui,dev]"
-      - run: python -m compileall -q opel_decode app.py cluster_ui.py customizer_ui.py workshop_ui.py menu_studio_ui.py menu_history_ui.py
+      - run: python -m compileall -q opel_decode app.py cluster_ui.py customizer_ui.py workshop_ui.py menu_studio_ui.py menu_history_ui.py audit_vault_ui.py
       - run: python -m pytest -q
       - uses: actions/setup-node@v4
         with:
