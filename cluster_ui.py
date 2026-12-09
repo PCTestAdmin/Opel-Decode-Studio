@@ -38,7 +38,7 @@ def gauge(name, sample):
 def render_cluster(root):
     st.header("Instrument Cluster Lab")
     st.caption(t("IPC / Kombiinstrument · aufgezeichnete Signale · Diagnose-Identifikation · Dump-Fingerprints"))
-    mode = st.radio(t("Analyse"), ["Virtueller Tacho", "IPC Identifikation", "Tacho-Dump"],format_func=t, horizontal=True)
+    mode = st.radio(t("Analyse"), ["Virtueller Tacho", "IPC Identifikation", "Tacho-Dump"],format_func=t, horizontal=True,key="cluster_mode")
     if mode == "Virtueller Tacho":
         demo = st.checkbox(t("Synthetische Tacho-Demo"), value=True)
         a,b = st.columns(2)
