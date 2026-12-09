@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 3.0.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 3.1.0 | Python 3.10+ | Deutsch / English | Local-first
 
 A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedicated Insignia A UDD workflow.
 
@@ -19,6 +19,7 @@ A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedi
 - **IPC Safety Vault** - before/after evidence, original values and revision history.
 - **IPC Evidence Lab** - named XML comparisons and AES-256-GCM encrypted archives.
 - **IPC Gesture Lab** - offline SET/RES shortcut recognition from documented recordings.
+- **CAN Flight Recorder** - timing profiles, session comparisons and signal events.
 
 ## Quick start
 
@@ -34,6 +35,7 @@ A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedi
 - [Vgate BLE and Insignia UDD](docs/BLE-AND-UDD.md)
 - [Evidence Lab and encrypted archives](docs/EVIDENCE-LAB.md)
 - [Gesture Lab and signal requirements](docs/GESTURE-LAB.md)
+- [CAN Flight Recorder](docs/FLIGHT-RECORDER.md)
 - [Standalone HTML edition](docs/LEGACY.md)
 
 ## Safety first
