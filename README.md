@@ -1,6 +1,19 @@
-# ⚡ Opel Decode Studio 2.4
+# ⚡ Opel Decode Studio 2.5
 
 A local automotive data workbench for read-only diagnostics and binary forensics. **Python engine + Streamlit dashboard + CLI + standalone offline edition.**
+
+## OPC & UDD Menu Studio (2.5)
+
+A focused workflow for the Insignia A 2017, UDD 4.2-inch cluster and 2.0 CDTI. The workspace audits 21 desired menu/display features in four categories, compares explicitly observed and desired states, accepts an optional IPC identification snapshot, and exports a human-readable service work order. Unknown or conflicting states remain explicit.
+
+Optional XML inspection accepts an authorized UTF-8 export up to 2 MiB. It recognizes three exact named parameter hints published for other GM variants and reads explicit named values only; defaults, unknown fields and bit positions are not interpreted. DTD/entity declarations are rejected. The inspection is NOT a verified GM XML parser, nor evidence that a parameter applies to this UDD firmware. No modified XML or ECU coding file is produced.
+
+Sources:
+- https://www.oplmonitor.eu/en/ — UDD dashboard option support and adapter restrictions.
+- https://opelbordcomputer.de/insignia_a.php — facelift feature examples, including OPC menus, equipment dependencies and diesel oil-temperature display caveat.
+- https://www.insignia-b-forum.de/forum/thread/2228-tacho-informationen-mit-gmprog-freischalten/ — parameter names from a different vehicle generation, used only as search hints.
+
+**Actual activation is not implemented.** The 2017 UDD firmware mapping and verified complete backup/recovery path are missing; OPL Monitor does not list iCar Pro for dashboard activation. No other vehicle's offsets or write commands are reused. The requested options are not guaranteed compatible. New tests cover explicit values, defaults, conflicts, malformed XML and plan validation.
 
 ## Vgate BLE Workshop Pro (2.4)
 
