@@ -12,13 +12,14 @@ from workshop_ui import render_workshop
 from menu_studio_ui import render_menu_studio
 from menu_history_ui import render_menu_history
 from audit_vault_ui import render_audit_vault
+from evidence_ui import render_evidence_lab
 
-st.set_page_config(page_title="Opel Decode Studio 2.8", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 2.8")
+st.set_page_config(page_title="Opel Decode Studio 2.9", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 2.9")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
 st.sidebar.header(t("Analyse-Module"))
-page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
+page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","IPC Evidence Lab","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
 st.sidebar.info(t("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten."))
 ROOT=Path(__file__).parent
 
@@ -114,6 +115,8 @@ try:
         with st.expander(t("Transport-/Parserfehler")):
             st.json({"parser":result["parse_errors"],"transport":result["transport_errors"]})
         export(result,"diagnostics")
+    elif page=="IPC Evidence Lab":
+        render_evidence_lab()
     elif page=="IPC Safety Vault":
         render_audit_vault()
     elif page=="IPC Vorher / Nachher & Undo":
@@ -163,7 +166,7 @@ try:
             st.info(t("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses."))
     else:
         st.header(t("Über Opel Decode Studio"))
-        st.markdown(t("**Version 2.8** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
+        st.markdown(t("**Version 2.9** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
         st.warning(t("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar."))
 except Exception as exc:
     st.error(str(exc))
