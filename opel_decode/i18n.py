@@ -461,3 +461,32 @@ EN.update({
   "Kontrollaufnahme starten": "Start verification capture",
   "**Version 3.2** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.2** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "Tastenprofil mit Kontrollaufnahmen erstellen": "Create button profile with control recordings",
+  "Drei zusätzliche, getrennt erfasste Aufnahmen: Ruhe, dieselbe Taste und eine andere Taste. Dateihashes allein beweisen keine unabhängige Erfassung.": "Three additional separately recorded captures: rest, same button, another button. File hashes alone do not prove independent acquisition.",
+  "Bezeichnung der anderen getesteten Taste": "Label of the other tested button",
+  "Kontrolle: keine Taste gedrückt": "Control: no button pressed",
+  "Kontrolle: Zieltaste gedrückt": "Control: target button pressed",
+  "Kontrolle: nur andere Taste gedrückt": "Control: only other button pressed",
+  "Kontrollen stammen aus getrennten Aufnahmen unter vergleichbaren Bedingungen.": "Controls were captured separately under comparable conditions.",
+  "Die andere Taste muss sich von der Zieltaste unterscheiden.": "The other button must differ from the target button.",
+  "Kontrollmuster stimmen überein. OEM-Bedeutung weiterhin unbestätigt.": "Control patterns match. OEM meaning remains unverified.",
+  "Tastenprofil speichern": "Save button profile",
+  "Nur Aufzeichnungen: keine Live-Erkennung, keine Fahrzeugsteuerung. Tastenprofile sind beobachtete Muster, keine bestätigten Opel-Signale.": "Recordings only: no live detection or vehicle control. Button profiles describe observed patterns, not verified Opel signals.",
+  "Gespeicherte Tastenprofile (JSON)": "Saved button profiles (JSON)",
+  "Tastenprofile aus dem Learner und eine unabhängige Aufzeichnung laden.": "Load button profiles from the Learner and an independent recording.",
+  "Tastenprofile": "Button profiles",
+  "Zeitstempel": "Timestamps",
+  "Vorhanden": "Available",
+  "Nicht nutzbar": "Unavailable",
+  "Letzter beobachteter Zustand, nicht der aktuelle Zustand im Fahrzeug.": "Last observed state, not the current vehicle state.",
+  "Keine nutzbaren CAN-Zeitstempel: nur Reihenfolge, keine Haltezeit oder Frischeprüfung.": "No usable CAN timestamps: sequence only, no hold time or freshness check.",
+  "Tastenereignisse": "Button events",
+  "Ereignisposition": "Event position",
+  "Beobachteter Zeitabstand (s)": "Observed time interval (s)",
+  "Ereignisse als CSV": "Events as CSV",
+  "Keine passenden Tastenereignisse beobachtet.": "No matching button events observed.",
+  "Ereignisliste auf 5.000 Einträge begrenzt; Gesamtzahl bleibt vollständig.": "Event list limited to 5,000 entries; total count remains complete.",
+  "**Version 3.3** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.3** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
