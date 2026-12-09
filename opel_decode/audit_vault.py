@@ -78,6 +78,8 @@ def _event(case_id,seq,kind,payload,prev):
 def verify_events(events):
     if not isinstance(events,list) or not 1<=len(events)<=MAX_EVENTS:
         raise ValueError("Invalid audit event count")
+    if len(canonical(events).encode("utf-8"))>MAX_EXPORT-1024:
+        raise ValueError("Audit history exceeds size limit; archive separately")
     cid=None
     prev=ZERO
     baseline=requested=None
@@ -140,6 +142,8 @@ def review(events):
         key=row["feature"]
         if key not in a["records"] and key not in b["records"] and key not in r["requested"]:
             continue
+        if row["change"]=="unknown":
+            blockers.append(f"Missing or non-comparable observation: {key}")
         if key in r["requested"] or row["change"]=="changed":
             if not row["raw_comparable"] or row["before"] not in ("enabled","disabled") or row["after"] not in ("enabled","disabled"):
                 blockers.append(f"Original/after value not comparable: {key}")
