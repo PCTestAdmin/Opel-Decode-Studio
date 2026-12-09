@@ -61,3 +61,15 @@ def test_flight_recorder_demo():
     app.sidebar.selectbox(key="ui_language").set_value("en").run()
     assert not app.exception and not app.error
     assert any(x.label=="Events" for x in app.metric)
+
+
+def test_button_learner_navigation():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("Steering Button Learner").run()
+    assert not app.exception and not app.error
+    assert any(h.value=="Steering Button Learner" for h in app.header)
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception and not app.error
+    assert any("All five captures are required." in x.value for x in app.info)
