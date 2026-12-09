@@ -1,0 +1,29 @@
+# Steering Button Learner (3.2)
+
+## Goal
+
+Correlate a single physical steering-wheel button with repeated changes in recorded CAN data. This is a read-only research tool, not a verified Opel decoder or a way to control the original IPC.
+
+## Five independent recordings
+
+While safely parked, engine off and parking brake applied, keep other controls and vehicle state unchanged. Record the same interface and network in each phase:
+
+1. Button released.
+2. Button held.
+3. Button released.
+4. Same button held again.
+5. Button released again.
+
+Upload five classical candump recordings or use the experimental BLE capture path. Select one tested button label, e.g. SET or RES. The label is an annotation, not an automatically identified button. The algorithm compares equal interface/ID/payload length groups with at least three frames in every phase. It considers only bits stable within each recording, matching across all rest phases and matching across both press phases with opposite rest/press values. It cannot recognize every event-only, multiplexed or multi-bit encoding. Correlated candidates may be unrelated to the button; use independent hold and release recordings to check them. A candidate is not a DBC definition or a validated OEM mapping. A control recording can be classified as rest-pattern, press-pattern, mixed or insufficient. No automatic transfer to Gesture Lab or vehicle coding.
+
+## Experimental Vgate BLE capture
+
+The implementation uses only adapter AT setup and monitoring commands, with a confirmed classical 11-bit CAN bitrate (250 or 500 kbit/s), auto-formatting/flow-control disabled, explicit silent mode requested and a four-second monitoring window. Unsupported commands, early monitor termination, buffer overflow or unexpected data discard the capture. The parser accepts only supported raw frame formatting. No diagnostic requests are issued. Bluetooth notification arrival times are not CAN timestamps; the logs intentionally contain none. They cannot establish accurate gesture hold times.
+
+An OK from AT CSM1 is not proof of actual electrical silence. The iCar Pro firmware and accessible vehicle network have not been independently validated. Only use the live path after a suitable independent bench check of silent operation and correct bus. The iCar Pro may not receive the GM body network carrying the steering controls. If so, use authorized recordings from a suitable listen-only interface on the correct network. Do not probe arbitrary networks or change bitrate while connected to an unknown bus.
+
+## Limits
+
+No transmission of CAN frames, no writing to the IPC, no vehicle control, no automatic menu activation. No live continuous detector; each capture is a short independent observation. Do not operate the tool while driving. Keep logs private.
+
+References: [ELM-compatible monitor commands](https://www.scandoc.de/de/develop/elm327.html), [Vgate iCar Pro product information](https://vgatemall.com/products-detail/i-9?products=9).
