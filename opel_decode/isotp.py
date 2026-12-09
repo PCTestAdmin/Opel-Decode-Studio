@@ -1,7 +1,7 @@
 """Offline ISO-TP reassembly for classical CAN normal addressing."""
 from .canlog import key
 
-def reassemble(frames, timeout_s=2.0):
+def reassemble(frames, timeout_s=2.0, response_ids=None):
     pending, messages, errors = {}, [], []
     def error(f, msg):
         if len(errors) < 200:
@@ -10,8 +10,10 @@ def reassemble(frames, timeout_s=2.0):
         messages.append({"line": f.line, "timestamp": f.timestamp,
                          "id": key(f), "payload": data.hex(" ").upper()})
     for f in frames:
-        if not ((not f.extended and 0x7E8 <= f.arbitration_id <= 0x7EF)
-                or (f.extended and f.arbitration_id & 0x1FFFFF00 == 0x18DAF100)):
+        accepted = ((f.arbitration_id, f.extended) in response_ids if response_ids is not None else
+                    ((not f.extended and 0x7E8 <= f.arbitration_id <= 0x7EF) or
+                     (f.extended and f.arbitration_id & 0x1FFFFF00 == 0x18DAF100)))
+        if not accepted:
             continue
         k, d = key(f), f.data
         if not d:
