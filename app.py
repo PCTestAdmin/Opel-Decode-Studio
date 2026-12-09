@@ -18,7 +18,7 @@ st.title("⚡ Opel Decode Studio 2.8")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
 st.sidebar.header(t("Analyse-Module"))
-page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","Vgate BLE Workshop Pro","Über das Tool"],format_func=t)
+page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
 st.sidebar.info(t("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten."))
 ROOT=Path(__file__).parent
 
@@ -35,7 +35,7 @@ def table(rows,name):
 
 def upload(file,limit):
     if file.size>limit:
-        raise ValueError(f"Datei größer als {limit} Bytes")
+        raise ValueError(t("Datei größer als {limit} Bytes").format(limit=limit))
     return file.getvalue()
 
 def text_file(file,limit):
@@ -101,7 +101,7 @@ try:
         if payload.strip():
             r=diagnostics.decode(payload)
             if r["type"]=="signal":
-                st.metric(r["name"],f'{r["value"]:.3f} {r["unit"]}')
+                st.metric(t(r["name"]),f'{r["value"]:.3f} {r["unit"]}')
             st.json(r)
             export(r,"payload")
         st.divider()
