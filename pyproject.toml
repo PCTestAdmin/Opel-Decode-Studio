@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opel-decode-studio"
+version = "2.0.0"
+description = "Read-only automotive data workbench"
+requires-python = ">=3.10"
+dependencies = ["cantools>=40,<46"]
+[project.optional-dependencies]
+gui = ["streamlit>=1.40,<2", "pandas>=2,<4", "plotly>=5,<7"]
+dev = ["pytest>=8,<10"]
+[project.scripts]
+opel-decode = "opel_decode.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["opel_decode*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
