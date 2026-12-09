@@ -291,7 +291,48 @@ EN={
   "ECU-Schreiben und automatische Wiederherstellung bleiben gesperrt.": "ECU writing and automatic restoration remain locked."
 }
 
+EN.update({
+  "Menü": "Menu",
+  "Zeit UTC": "UTC time",
+  "Ereignis": "Event",
+  "Quelle: Zeile": "Source: line",
+  "{count} Datensätze · Ansicht max. 5.000": "{count} records · view limited to 5,000",
+  "Lokale Integritätsprüfung bestanden · {count} Ereignisse": "Local integrity check passed · {count} events",
+  "Einträge": "records",
+  "Datei größer als {limit} Bytes": "File larger than {limit} bytes",
+  "[OPL Monitor Dashboard Options](https://www.oplmonitor.eu/en/) · [Insignia-A-Funktionsübersicht](https://opelbordcomputer.de/insignia_a.php)": "[OPL Monitor Dashboard Options](https://www.oplmonitor.eu/en/) · [Insignia A feature overview](https://opelbordcomputer.de/insignia_a.php)"
+})
+DE={
+  "Engine load": "Motorlast",
+  "Coolant temperature": "Kühlmitteltemperatur",
+  "Manifold pressure": "Saugrohrdruck",
+  "Engine RPM": "Motordrehzahl",
+  "Speed": "Geschwindigkeit",
+  "Intake air temperature": "Ansauglufttemperatur",
+  "Mass air flow": "Luftmasse",
+  "Throttle": "Drosselklappe",
+  "Fuel level": "Kraftstoffstand",
+  "Control module voltage": "Steuergerätespannung",
+  "Engine oil temperature": "Motoröltemperatur",
+  "Barometric pressure": "Umgebungsdruck",
+  "Ambient temperature": "Außentemperatur",
+  "Engine fuel rate": "Kraftstoffverbrauch pro Stunde",
+  "Missing or conflicting hardware/software identification": "Hardware-/Software-Identifikation fehlt oder ist widersprüchlich",
+  "No verified UDD firmware-specific configuration definition": "Keine verifizierte UDD-Firmware-Konfigurationsdefinition",
+  "No full configuration readback and recovery procedure": "Keine vollständige Konfigurationsauslesung und Wiederherstellungsmethode",
+  "No verified adapter/vehicle write path": "Kein verifizierter Schreibzugriff über Adapter und Fahrzeugnetz",
+  "Original source is manual, not a documented readback": "Originalquelle ist manuell, keine dokumentierte Auslesung",
+  "Hardware/software identification incomplete": "Hardware-/Software-Identifikation unvollständig",
+  "Identification ambiguous": "Identifikation mehrdeutig",
+  "Duplicate parameter assignments": "Mehrfach zugeordnete Parameter",
+  "No independent after snapshot": "Kein unabhängiger Nachher-Snapshot",
+  "After state is not a documented readback": "Nachher-Zustand ist keine dokumentierte Auslesung",
+  "Hardware/software match not established": "Übereinstimmung von Hardware und Software nicht bestätigt",
+  "After identification ambiguous": "Nachher-Identifikation mehrdeutig",
+  "Duplicate parameter assignments in after state": "Mehrfach zugeordnete Parameter im Nachher-Zustand"
+}
+
 def translate(text, language="de"):
     if not isinstance(text,str):
         return text
-    return EN.get(text,text) if language=="en" else text
+    return (EN if language=="en" else DE).get(text,text)
