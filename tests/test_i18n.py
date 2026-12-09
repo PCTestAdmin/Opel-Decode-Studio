@@ -24,3 +24,16 @@ def test_streamlit_language_switch():
     assert not app.exception
     assert any(h.value=="About Opel Decode Studio" for h in app.header)
     assert app.sidebar.radio(key="workspace_id").value=="Über das Tool"
+
+
+def test_evidence_lab_modes():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("IPC Evidence Lab").run()
+    assert not app.exception and not app.error
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception and not app.error
+    for mode in ("Archiv verschlüsseln","Archiv prüfen"):
+        app.radio(key="evidence_mode").set_value(mode).run()
+        assert not app.exception and not app.error
