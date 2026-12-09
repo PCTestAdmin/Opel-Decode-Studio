@@ -3,7 +3,7 @@ WORKDIR /app
 COPY pyproject.toml ./
 COPY opel_decode ./opel_decode
 RUN pip install --no-cache-dir ".[gui]"
-COPY app.py cluster_ui.py customizer_ui.py workshop_ui.py menu_studio_ui.py menu_history_ui.py audit_vault_ui.py ./
+COPY app.py cluster_ui.py customizer_ui.py workshop_ui.py menu_studio_ui.py menu_history_ui.py audit_vault_ui.py evidence_ui.py ./
 COPY examples ./examples
 COPY .streamlit ./.streamlit
 RUN useradd --create-home appuser
