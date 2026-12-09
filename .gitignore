@@ -27,3 +27,10 @@ udd_audit_*.json
 *.sqlite3-journal
 *.sqlite3-wal
 *.sqlite3-shm
+
+# Private evidence files
+*.odsafe
+udd_xml_comparison.json
+udd_audit_recovered.json
+original_export.bin
+after_export.bin
