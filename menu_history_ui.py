@@ -18,7 +18,7 @@ def record(stage):
     current=st.session_state.get(storage)
     if current:
         p=h.verify(current)
-        st.caption(f'{p["captured_utc"]} · {p["source"]} · {len(p["records"])} Einträge')
+        st.caption(f'{p["captured_utc"]} · {p["source"]} · {len(p["records"])} {t("Einträge")}')
         st.code(current["sha256"],language=None)
         st.dataframe(pd.DataFrame([{t("Menü"):t(m.CATALOG[k][0]),**r} for k,r in p["records"].items()]),hide_index=True)
         download(current,f"udd_{stage}.json","Snapshot als Datei sichern")
