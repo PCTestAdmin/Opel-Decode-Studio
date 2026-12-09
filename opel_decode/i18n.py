@@ -379,3 +379,29 @@ EN.update({
   "Archiv prüfen": "Verify archive",
   "**Version 2.9** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 2.9** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "Lichtschalter AUS (1 = AUS)": "Light switch OFF (1 = OFF)",
+  "Tempomat SET (1 = gedrückt)": "Cruise SET (1 = pressed)",
+  "Tempomat RES (1 = gedrückt)": "Cruise RES (1 = pressed)",
+  "Zündung (1 = an)": "Ignition (1 = on)",
+  "Tempomat aktiv (1 = aktiv)": "Cruise active (1 = active)",
+  "Feststellbremse (1 = angezogen)": "Parking brake (1 = applied)",
+  "Geschwindigkeit (km/h)": "Speed (km/h)",
+  "Motordrehzahl (rpm)": "Engine RPM (rpm)",
+  "Nur Auswertung von Aufzeichnungen. Das originale UDD-Menü wird nicht gesteuert. Keine Verbindung zum Fahrzeug.": "Recorded data analysis only. The original UDD menu is not controlled. No vehicle connection.",
+  "SET/RES jeweils 2 Sekunden halten; Lichtschalter AUS, Zündung an, Motor aus, Fahrzeug steht, Feststellbremse angezogen, Tempomat inaktiv.": "Hold SET/RES for 2 seconds; light switch OFF, ignition on, engine off, vehicle stationary, parking brake applied, cruise inactive.",
+  "Licht niemals für diese Funktion während der Fahrt ausschalten.": "Never turn lights off while driving for this feature.",
+  "Eine zeitgestempelte CAN-Aufzeichnung und eine passende, dokumentierte DBC laden.": "Load a timestamped CAN recording and a matching documented DBC.",
+  "Parser- oder DBC-Fehler: Auswertung gesperrt.": "Parser or DBC errors: analysis blocked.",
+  "Die Zuordnung und 0/1-Bedeutungen stammen aus der tatsächlichen Signaldokumentation.": "Mapping and 0/1 meanings come from actual signal documentation.",
+  "Alle acht Signale eindeutig zuordnen und ihre Bedeutung bestätigen.": "Map all eight signals uniquely and confirm their meanings.",
+  "Öffnen erkannt": "Open detected",
+  "Schließen erkannt": "Close detected",
+  "Letzter virtueller Menüzustand": "Last virtual menu state",
+  "Offen": "Open",
+  "Geschlossen": "Closed",
+  "Auswertung endet mit der Aufzeichnung; kein aktueller Fahrzeugzustand.": "Analysis ends with the recording; not a current vehicle state.",
+  "Keine gültige Tastenkombination erkannt.": "No valid button combination detected.",
+  "**Version 3.0** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.0** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
