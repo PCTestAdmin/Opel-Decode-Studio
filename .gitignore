@@ -46,3 +46,7 @@ rest_b.log
 rest_c.log
 press_a.log
 press_b.log
+
+steering_button_profile*.json
+button_events.csv
+button_replay.json
