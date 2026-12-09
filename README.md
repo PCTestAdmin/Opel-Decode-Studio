@@ -1,32 +1,39 @@
-# Opel Decode Studio 2.7
+# Opel Decode Studio
 
-Local automotive diagnostics and IPC analysis for Opel vehicles.
+**Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-## Features
+Version 2.8.0 | Python 3.10+ | Deutsch / English | Local-first
 
-- CAN and DBC decoding, OBD-II and UDS analysis
-- Instrument cluster replay and binary inspection
-- Insignia A UDD menu customization preparation
-- Vgate iCar Pro BLE diagnostics
-- Before/after comparison and persistent local Safety Vault
+A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedicated Insignia A UDD workflow.
+
+[Download latest version](https://github.com/PCTestAdmin/Opel-Decode-Studio/archive/refs/heads/main.zip) | [Build status](https://github.com/PCTestAdmin/Opel-Decode-Studio/actions)
+
+---
+
+## Explore the workbench
+
+- **CAN & Diagnostics** - CAN/DBC, OBD-II, UDS and ISO-TP decoding.
+- **Instrument Cluster Lab** - recorded dashboard signals and binary analysis.
+- **OPC & UDD Menu Studio** - inspect and plan hidden menu options.
+- **BLE Workshop Pro** - Vgate iCar Pro discovery and signal recording.
+- **IPC Safety Vault** - before/after evidence, original values and revision history.
 
 ## Quick start
 
-Install Python 3.10 or later. On Windows run start-windows.bat. On Linux or macOS run start-linux.sh with sh.
-
-The local dashboard opens at http://127.0.0.1:8501.
-
-[Download current version](https://github.com/PCTestAdmin/Opel-Decode-Studio/archive/refs/heads/main.zip)
+1. Install Python 3.10 or later.
+2. Download and extract the project.
+3. Windows: run `start-windows.bat`. Linux/macOS: run `sh start-linux.sh`.
+4. Open http://127.0.0.1:8501 and choose **Sprache / Language**.
 
 ## Documentation
 
 - [Installation and user guide](docs/USER-GUIDE.md)
-- [IPC Safety Vault, history and OPC menu studio](docs/IPC-SAFETY.md)
+- [Safety Vault and OPC customization](docs/IPC-SAFETY.md)
 - [Vgate BLE and Insignia UDD](docs/BLE-AND-UDD.md)
 - [Standalone HTML edition](docs/LEGACY.md)
 
-## Important
+## Safety first
 
-Read-only diagnostics and documentation. Actual IPC coding, automatic ECU configuration backup and restoration are not implemented. Hardware has not been validated on the target vehicle. Save independent copies of local audit data. Do not commit private vehicle data.
+**Read-only.** Actual IPC coding, full ECU configuration backup and automatic recovery are not implemented. Target vehicle hardware has not been validated. Keep independent backups and never commit private vehicle data.
 
-Independent project; not affiliated with Opel or Stellantis.
+Independent project. Not affiliated with Opel or Stellantis.
