@@ -77,9 +77,10 @@ def decode_response(raw, command, response_id):
     """ELM ATH1 ATS1 ATD0 CAF1 response: strict classical CAN frame lines."""
     rx=response_id.upper()
     text=[]
-    for line in lines(raw,command):
-        if line=="NO DATA" and not text:
-            return None
+    records=lines(raw,command)
+    if records==["NO DATA"]:
+        return None
+    for line in records:
         tokens=line.split()
         if len(tokens)<2 or tokens[0]!=rx or not all(re.fullmatch(r"[0-9A-F]{2}",x) for x in tokens[1:]) or len(tokens)>9:
             raise ValueError("Unexpected ELM response/header/format: "+line[:80])
