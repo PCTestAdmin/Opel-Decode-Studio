@@ -1,20 +1,48 @@
 """UDD customization workflow: real read-only acquisition and request export."""
 import json
+import asyncio
 import streamlit as st
-from opel_decode import customizer as c
+from opel_decode import customizer as c, vgate_ble
 
 def render_customizer():
     st.header("Insignia A · UDD IPC Customizer")
     st.caption("2017 · 4,2 Zoll · 2.0 CDTI 170 PS")
-    st.warning("Entwicklungsstand: echte Identifikationsauslese über Linux SocketCAN, aber keine verifizierte UDD-Codierung. Keine Änderungen am Fahrzeug.")
+    st.warning("Entwicklungsstand: Identifikationsauslese über Vgate BLE oder Linux SocketCAN, aber keine verifizierte UDD-Codierung. Keine Änderungen am Fahrzeug.")
     st.markdown("**1. Kombiinstrument identifizieren**")
-    mode=st.radio("Quelle",["UDS-Antworten importieren","Linux SocketCAN (live)","Identifikationsbericht laden"],key="udd_source")
-    if mode=="UDS-Antworten importieren":
+    mode=st.radio("Quelle",["Vgate iCar Pro BLE 4.0","UDS-Antworten importieren","Linux SocketCAN (live)","Identifikationsbericht laden"],key="udd_source")
+    if mode=="Vgate iCar Pro BLE 4.0":
+        st.info("Bluetooth am lokalen Rechner aktivieren, Adapter einstecken und andere OBD-Apps schließen. BLE-Scan und Adaptertest benötigen keine IPC-Adresse.")
+        if st.button("BLE-Adapter suchen",key="vgate_scan"):
+            with st.spinner("Suche nach BLE-Adaptern …"):
+                st.session_state["vgate_devices"]=asyncio.run(vgate_ble.scan())
+                st.session_state.pop("vgate_info",None)
+        devices=st.session_state.get("vgate_devices",[])
+        if devices:
+            dev=st.selectbox("Adapter",devices,format_func=lambda x:f'{x["name"]} · {x["address"]} · {x["rssi"]} dBm',key="vgate_device")
+            if st.button("Adapterverbindung testen",key="vgate_probe"):
+                with st.spinner("BLE-Verbindung und ELM-Kommunikation testen …"):
+                    st.session_state["vgate_info"]={"address":dev["address"],"report":asyncio.run(vgate_ble.run(dev["address"]))}
+            info=st.session_state.get("vgate_info")
+            if info and info["address"]==dev["address"]:
+                st.success("ELM-kompatible Antwort empfangen")
+                st.json(info["report"])
+            st.caption("IPC-Readout unterstützt ausschließlich dokumentiertes klassisches 11-Bit-CAN mit 250/500 kbit/s auf den Standard-CAN-Pins. Andere Netze werden nicht automatisch erreicht.")
+            tx=st.text_input("Dokumentierte physische IPC-Request-ID (3 Hexstellen)",key="vgate_tx")
+            rx=st.text_input("Dokumentierte IPC-Response-ID (3 Hexstellen)",key="vgate_rx")
+            rate=st.selectbox("Bestätigte CAN-Bitrate",[None,500,250],format_func=lambda x:"Nicht bestätigt" if x is None else f"{x} kbit/s",key="vgate_rate")
+            ready=st.checkbox("Fahrzeug steht sicher, Motor aus, Zündung an; Bus, Rate und IDs sind für dieses IPC bestätigt.",key="vgate_ready")
+            if st.button("IPC-Identifikation über BLE lesen",disabled=not (ready and rx and tx and rate and info and info["address"]==dev["address"]),key="vgate_read"):
+                with st.spinner("IPC-Identifikation lesen …"):
+                    report=asyncio.run(vgate_ble.run(dev["address"],(rx,tx,rate)))
+                    st.session_state["udd_snapshot"]=c.snapshot(report["records"],"Vgate BLE identification")
+        else:
+            st.caption("Noch kein passender Adapter gefunden. Adapter aufwecken und erneut suchen.")
+    elif mode=="UDS-Antworten importieren":
         text=st.text_area("Eine vollständige 62-DID-Antwort je Zeile (keine FIN/Seriennummer)",key="udd_payloads")
         if st.button("Identifikation auswerten",key="udd_import"):
             st.session_state["udd_snapshot"]=c.import_payloads(text)
     elif mode=="Linux SocketCAN (live)":
-        st.info("Nur mit einem bereits eingerichteten, kompatiblen Linux-CAN-Interface. USB-/Bluetooth-ELM327 ohne SocketCAN wird hier nicht unterstützt. Keine automatische Bus- oder Adressensuche.")
+        st.info("Nur mit einem bereits eingerichteten, kompatiblen Linux-CAN-Interface. Für den Vgate iCar Pro BLE den separaten BLE-Modus wählen. Keine automatische Bus- oder Adressensuche.")
         iface=st.text_input("Interface",value="can0",key="udd_iface")
         tx=st.text_input("Dokumentierte physische IPC-Request-ID (Hex)",key="udd_tx")
         rx=st.text_input("Dokumentierte IPC-Response-ID (Hex)",key="udd_rx")
