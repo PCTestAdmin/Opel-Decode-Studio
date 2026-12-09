@@ -62,6 +62,7 @@ def render_audit_vault():
     st.caption("Aktueller Kettenkopf SHA-256")
     st.code(r["head_sha256"],language=None)
     anchor=st.text_input("Optional: extern gesicherter Kettenkopf (aktueller Stand)",key="vault_anchor_"+cid)
+    anchor_conflict=bool(anchor and not any(e["sha256"]==anchor.strip() for e in events))
     if anchor:
         if anchor.strip()==r["head_sha256"]:
             st.success("Externer Kettenkopf stimmt überein.")
@@ -89,7 +90,9 @@ def render_audit_vault():
         st.subheader("Original / Soll / letzte Auslesung")
         st.dataframe(pd.DataFrame(relevant),hide_index=True)
     st.subheader("Strenge Rückgängig-Prüfung")
-    if r["rollback_blockers"]:
+    if anchor_conflict:
+        st.error("Rückgängig-Hinweise gesperrt: externer Kettenkopf nicht bestätigt.")
+    elif r["rollback_blockers"]:
         for reason in r["rollback_blockers"]:
             st.warning(reason)
     elif r["rollback_hints"]:
