@@ -405,3 +405,28 @@ EN.update({
   "Keine gültige Tastenkombination erkannt.": "No valid button combination detected.",
   "**Version 3.0** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.0** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "Offline-Aufzeichnungsanalyse: CAN-Timing, Sitzungsvergleich und Messwert-Ereignisse. Keine Live-Aufnahme oder Fahrzeugsteuerung.": "Offline recording analysis: CAN timing, session comparison and signal events. No live capture or vehicle control.",
+  "Aufzeichnung A": "Recording A",
+  "Aufzeichnung B (optional)": "Recording B (optional)",
+  "Eine CAN-Aufzeichnung laden.": "Load a CAN recording.",
+  "CAN-Zeitprofil": "CAN timing profile",
+  "Sitzungsvergleich": "Session comparison",
+  "Signal & Ereignisse": "Signal & events",
+  "Zeitprofile gültig": "Valid timing profiles",
+  "Nachrichtenfrequenz (Hz)": "Message frequency (Hz)",
+  "Lange Abstände: über dem Dreifachen des Medianintervalls. Kein Nachweis eines Busfehlers oder verlorener Nachrichten.": "Long intervals: above three times the median interval. Not evidence of a bus fault or lost messages.",
+  "Vergleicht identische Interface-/CAN-ID-Bezeichner. Unterschiedliche Aufnahmedauer oder Betriebsbedingungen können Unterschiede erklären.": "Compares identical interface/CAN ID identifiers. Different recording lengths or operating conditions may explain differences.",
+  "Für den Sitzungsvergleich eine zweite Aufzeichnung laden.": "Load a second recording to compare sessions.",
+  "Eigener Grenzwert": "Custom threshold",
+  "Ereignisbedingung": "Event condition",
+  "Ab Grenzwert": "At or above threshold",
+  "Bis Grenzwert": "At or below threshold",
+  "Maximaler Signalabstand (s)": "Maximum signal gap (s)",
+  "Ereignisse": "Events",
+  "Ereignisliste auf 500 Einträge begrenzt.": "Event list limited to 500 entries.",
+  "Grenzwerte sind selbst gewählt, keine Opel-Sollwerte. Keine Interpolation oder automatische Fehlerdiagnose.": "Thresholds are user-defined, not Opel specifications. No interpolation or automatic fault diagnosis.",
+  "Für physikalische Messwerte eine passende DBC laden.": "Load a matching DBC for physical measurements.",
+  "**Version 3.1** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.1** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
