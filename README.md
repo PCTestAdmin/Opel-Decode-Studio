@@ -1,8 +1,18 @@
-# ⚡ Opel Decode Studio 2.3
+# ⚡ Opel Decode Studio 2.4
 
 A local automotive data workbench for read-only diagnostics and binary forensics. **Python engine + Streamlit dashboard + CLI + standalone offline edition.**
 
-## Insignia A UDD Customizer (2.3)
+## Vgate BLE Workshop Pro (2.4)
+
+New workspace: **Vgate BLE Workshop Pro**. Select the local Vgate iCar Pro BLE adapter. Standard engine OBD recording requires a confirmed classical 11-bit CAN/500 kbit/s physical engine diagnostic endpoint (7E0 request, 7E8 response). Do not use this mode while driving. The adapter opens a single session for discovery and recording, then disconnects. It queries standard Mode 01 support bitmaps (00/20/40, following advertised continuation), selects only supported and allowlisted sensor requests, verifies response ID, length and PID, and records up to 20 rounds of 1–5 signals within a 35-second recording budget (excluding adapter setup and final in-flight request). Stops on unexpected or missing responses; partial data remains visible. No arbitrary request console or writes.
+
+14 implemented generic sensor conversions include RPM, coolant, vehicle speed, manifold absolute pressure, barometric pressure, oil temperature, control module voltage, fuel level/rate, and more. Manifold pressure is not gauge boost; control module voltage is not a direct battery-terminal measurement. CSV/JSON export, per-signal charts and an evidence matrix show what the engine ECU advertised or actually returned. An available engine PID **never** proves an IPC page can be enabled.
+
+IPC identity comparison imports two existing identification JSON snapshots, verifies the hashes, compares individual DIDs, and flags missing, ambiguous or differing values. It cannot determine configuration equality. The UDD customizer remains write-disabled. Neither OPL Monitor's UDD configuration mapping nor a verified recovery path is available; its official site lists vLinker MC and OBDLink MX+ for dashboard customization, not the iCar Pro. See https://www.oplmonitor.eu/en/ .
+
+New regression tests cover support bitmaps, sensor math, partial results, identity comparison and mocked read-only ELM recording. Real hardware has not been tested.
+
+## Insignia A UDD Customizer (2.4)
 
 Target: Insignia A, 2017, UDD 4.2-inch cluster, 2.0 CDTI 170 PS. Target adapter: Vgate iCar Pro Bluetooth 4.0 (BLE). OPL Monitor documents UDD dashboard options but does not publish an exact UDD firmware-specific coding schema: https://www.oplmonitor.eu/en/ . This module is independent, not an OPL Monitor implementation.
 
