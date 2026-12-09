@@ -8,3 +8,15 @@ build/
 .env
 *.bin
 *.hex
+
+# Private vehicle data exports
+udd_before.json
+udd_after.json
+udd_change_journal.json
+udd_undo_work_order.json
+ipc_identification.json
+ipc_customization_request.json
+ipc_identity_comparison.json
+udd_menu_work_order.json
+ipc_xml_inspection.json
+obd_workshop_report.json
