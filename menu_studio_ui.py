@@ -56,5 +56,5 @@ def render_menu_studio():
     st.error(t("Codierung nicht verfügbar: exakte UDD-Parameter, vollständiges Backup und Wiederherstellung sowie geeigneter Adapter nicht verifiziert."))
     st.download_button(t("Werkstattauftrag als JSON"),json.dumps(report,ensure_ascii=False,indent=2),
                        "udd_menu_work_order.json","application/json",disabled=not requested)
-    st.markdown("[OPL Monitor Dashboard Options](https://www.oplmonitor.eu/en/) · [Insignia-A-Funktionsübersicht](https://opelbordcomputer.de/insignia_a.php)")
+    st.markdown(t("[OPL Monitor Dashboard Options](https://www.oplmonitor.eu/en/) · [Insignia-A-Funktionsübersicht](https://opelbordcomputer.de/insignia_a.php)"))
     st.caption(t("Öltemperatur kann laut Freischaltanbieter bei Dieselmotoren falsch angezeigt werden. Alle Funktionen bleiben ausstattungs- und softwareabhängig."))
