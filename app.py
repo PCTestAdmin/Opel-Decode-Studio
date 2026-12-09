@@ -8,12 +8,12 @@ from opel_decode import binary, canlog, diagnostics, cluster
 from cluster_ui import render_cluster
 from customizer_ui import render_customizer
 
-st.set_page_config(page_title="Opel Decode Studio 2.2", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 2.2")
+st.set_page_config(page_title="Opel Decode Studio 2.3", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 2.3")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.header("Analyse-Module")
 page=st.sidebar.radio("Workspace",["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","Über das Tool"])
-st.sidebar.info("Optionaler lesender IPC-Zugriff über Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten.")
+st.sidebar.info("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten.")
 ROOT=Path(__file__).parent
 
 def export(data,name):
@@ -149,7 +149,7 @@ try:
             st.info("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses.")
     else:
         st.header("Über Opel Decode Studio")
-        st.markdown("**Version 2.2** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.")
+        st.markdown("**Version 2.3** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.")
         st.warning("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar.")
 except Exception as exc:
     st.error(str(exc))
