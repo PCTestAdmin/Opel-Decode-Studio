@@ -1,18 +1,28 @@
-# ⚡ Opel Decode Studio 2.2
+# ⚡ Opel Decode Studio 2.3
 
 A local automotive data workbench for read-only diagnostics and binary forensics. **Python engine + Streamlit dashboard + CLI + standalone offline edition.**
 
-## Insignia A UDD Customizer (2.2)
+## Insignia A UDD Customizer (2.3)
 
-Target: Insignia A, 2017, UDD 4.2-inch cluster, 2.0 CDTI 170 PS. The adapter is not yet identified. OPL Monitor documents UDD dashboard options but does not publish an exact UDD firmware-specific coding schema: https://www.oplmonitor.eu/en/ . This module is independent, not an OPL Monitor implementation.
+Target: Insignia A, 2017, UDD 4.2-inch cluster, 2.0 CDTI 170 PS. Target adapter: Vgate iCar Pro Bluetooth 4.0 (BLE). OPL Monitor documents UDD dashboard options but does not publish an exact UDD firmware-specific coding schema: https://www.oplmonitor.eu/en/ . This module is independent, not an OPL Monitor implementation.
 
-The new dashboard workspace can import complete recorded UDS identification responses, load an integrity-checked identification snapshot, or perform live identification reads over a preconfigured Linux SocketCAN interface (kernel ISO-TP support required). Live mode requires confirmed physical IPC request/response CAN IDs and the correct bus from vehicle-specific documentation. No IDs, pinouts, bitrates or bus settings are guessed. It sends only allowlisted standard identification reads, not configuration writes, security access, session changes or resets. The adapter model must be verified before use. Windows and generic serial/Bluetooth ELM327 adapters can use the import path only.
+The new dashboard workspace can import complete recorded UDS identification responses, load an integrity-checked identification snapshot, or perform live identification reads over a preconfigured Linux SocketCAN interface (kernel ISO-TP support required). Live mode requires confirmed physical IPC request/response CAN IDs and the correct bus from vehicle-specific documentation. No IDs, pinouts, bitrates or bus settings are guessed. It sends only allowlisted standard identification reads, not configuration writes, security access, session changes or resets. The BLE path below also works with a supported local Bluetooth stack; other serial adapters use the import path.
 
 Select desired additional DIC display pages and export a request document with hardware/software evidence and explicit compatibility blockers. Feature selections are requests, not a confirmed UDD feature list. No ECU coding bytes are generated. The SHA-256 snapshot covers identification data only, not a complete restorable configuration backup. A valid hash verifies integrity, not origin.
 
 **Writing remains unavailable** until the specific IPC hardware/software combination, configuration definitions, full readback/backup and recovery process, and adapter write path are independently verified and tested. Real hardware has not been tested. Do not send unknown configuration data to the cluster.
 
 Reference for the transport: https://kernel.org/doc/html/latest/networking/iso15765-2.html
+
+### Vgate iCar Pro BLE 4.0
+
+Install or update GUI dependencies with `python -m pip install ".[gui]"` (the start scripts do this automatically). Run the dashboard locally, not through GitHub Pages or a remote server. Select **Insignia A UDD Customizer → Vgate iCar Pro BLE 4.0**. Plug in and wake the adapter, turn on Bluetooth, close other OBD apps, scan and select the adapter (often IOS-Vlink). Click the adapter test; it reports the detected BLE service, ELM firmware response and supply voltage. This test does not send CAN requests. Known BLE serial service profiles are detected by characteristic UUID and actual notify/write capabilities, not assumed by name alone.
+
+The optional IPC identification mode requires independently documented physical request/response CAN IDs and a confirmed 250/500 kbit/s classical 11-bit normal-addressed bus available on the adapter's standard CAN pins. No automatic bus scanning or guessed IPC IDs. Only allowlisted hardware/software identification DIDs are sent. Responses are validated by CAN header and ISO-TP sequence. Unexpected formats, errors and timeouts terminate the read. The Vgate may not reach the Insignia's IPC network; no alternative bus or proprietary GM addressing support is claimed. No coding, mileage changes or configuration writes are implemented.
+
+Tested in the regression suite with mock BLE data; actual Vgate hardware and your vehicle have not been tested. A successful adapter test does not prove IPC access. BLE needs local OS Bluetooth support; Docker/remote hosting do not automatically provide host Bluetooth. On Windows run the app directly, with Bluetooth enabled and no other app connected to the dongle.
+
+References: [Bleak](https://bleak.readthedocs.io/en/stable/), [Vgate BLE profile example](https://github.com/marius-coding/obd2_tool/blob/main/docs/BLE_CONNECTION.md), [ELM command reference](https://www.scandoc.de/de/develop/elm327.html).
 
 ## Quick start (Python 3.10+)
 
@@ -95,7 +105,7 @@ Python regression suite includes a genuine cantools DBC test, ISO-TP sequence an
 - Classical CAN compact candump only; no CAN FD, remote/error frames or extended ISO-TP addressing. Maximum log 4 MiB and 100,000 frames. DBC maximum 2 MiB. Signal decode maximum 200,000 rows. Errors may be display-capped.
 - ISO-TP only standard 7E8–7EF and extended 18DAF1xx response IDs. Default gap threshold is 2 s between frames of a transfer, not a full ISO-TP timing conformance test.
 - No proprietary Opel database or automatic ECU/map identification. Binary analysis is byte-level, not a firmware parser; generic CRC32 is not an ECU checksum. Diff compares equal offsets, not aligned sections.
-- Optional live read-only identification over Linux SocketCAN; no flashing, security access, coding, immobilizer or emission changes. Not a substitute for professional diagnosis.
+- Optional live read-only identification over Linux SocketCAN or compatible Vgate BLE; no flashing, security access, coding, immobilizer or emission changes. Not a substitute for professional diagnosis.
 - The Python dashboard needs a local Python process or a properly configured server; GitHub Pages can serve only the standalone HTML edition.
 
 Independent project; not affiliated with Opel or Stellantis. Use only authorized data.
