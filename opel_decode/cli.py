@@ -1,7 +1,7 @@
 import argparse
 import json
 from pathlib import Path
-from . import binary, canlog, diagnostics
+from . import binary, canlog, diagnostics, cluster
 
 def read(path, limit, text=False):
     with open(path,"rb") as f:
@@ -18,6 +18,9 @@ def main():
     c=sub.add_parser("can");c.add_argument("log");c.add_argument("--dbc")
     s=sub.add_parser("diag");s.add_argument("log")
     h=sub.add_parser("payload");h.add_argument("hex")
+    cl=sub.add_parser("cluster-id");cl.add_argument("hex")
+    cap=sub.add_parser("cluster-log");cap.add_argument("log");cap.add_argument("--response-id",required=True);cap.add_argument("--interface")
+    dump=sub.add_parser("cluster-dump");dump.add_argument("file")
     args=p.parse_args()
     try:
         if args.command=="binary":
@@ -34,6 +37,12 @@ def main():
                 result["decoded"]=canlog.decode(frames,db)
         elif args.command=="diag":
             result=diagnostics.analyze_log(read(args.log,canlog.MAX_LOG,True))
+        elif args.command=="cluster-id":
+            result=cluster.identity(args.hex)
+        elif args.command=="cluster-log":
+            result=cluster.capture_identity(read(args.log,canlog.MAX_LOG,True),args.response_id,args.interface)
+        elif args.command=="cluster-dump":
+            result=cluster.dump_report(read(args.file,binary.LIMIT))
         else:
             result=diagnostics.decode(args.hex)
         print(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False))
