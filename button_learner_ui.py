@@ -4,7 +4,7 @@ import hashlib
 import json
 import pandas as pd
 import streamlit as st
-from opel_decode import button_learner as b, ble_monitor, vgate_ble, canlog
+from opel_decode import button_learner as b, button_profiles as profiles, ble_monitor, vgate_ble, canlog
 from opel_decode.ui_language import t, option_formatter
 
 PHASE_LABELS={
@@ -90,5 +90,24 @@ def render_button_learner():
             with st.spinner(t("Tastenzustand halten – Aufnahme läuft …")):
                 check=b.check_candidate(asyncio.run(ble_monitor.capture(dev["address"],rate)),candidate)
             st.json(check)
+        with st.expander(t("Tastenprofil mit Kontrollaufnahmen erstellen")):
+            st.caption(t("Drei zusätzliche, getrennt erfasste Aufnahmen: Ruhe, dieselbe Taste und eine andere Taste. Dateihashes allein beweisen keine unabhängige Erfassung."))
+            alias=st.text_input(t("Privates Fahrzeugkürzel (keine FIN)"),max_chars=64,key="learn_profile_alias")
+            other=st.text_input(t("Bezeichnung der anderen getesteten Taste"),max_chars=64,key="learn_other_label")
+            control_rest=st.file_uploader(t("Kontrolle: keine Taste gedrückt"),type=["log","txt"],key="learn_profile_rest")
+            control_press=st.file_uploader(t("Kontrolle: Zieltaste gedrückt"),type=["log","txt"],key="learn_profile_press")
+            control_other=st.file_uploader(t("Kontrolle: nur andere Taste gedrückt"),type=["log","txt"],key="learn_profile_other")
+            confirm=st.checkbox(t("Kontrollen stammen aus getrennten Aufnahmen unter vergleichbaren Bedingungen."),key="learn_profile_confirm")
+            if all((control_rest,control_press,control_other,alias.strip(),other.strip(),confirm)):
+                if other.strip().casefold()==label.strip().casefold():
+                    st.error(t("Die andere Taste muss sich von der Zieltaste unterscheiden."))
+                else:
+                    try:
+                        profile=profiles.make_profile(label,alias,candidate,captures,load(control_rest),load(control_press),load(control_other))
+                    except ValueError as exc:
+                        st.warning(str(exc))
+                    else:
+                        st.success(t("Kontrollmuster stimmen überein. OEM-Bedeutung weiterhin unbestätigt."))
+                        st.download_button(t("Tastenprofil speichern"),json.dumps(profile,indent=2,ensure_ascii=False),"steering_button_profile.json","application/json",key="learn_profile_download")
     st.download_button(t("JSON-Bericht speichern"),json.dumps(report,indent=2,ensure_ascii=False),
                        "steering_button_candidates.json","application/json",key="learn_report")
