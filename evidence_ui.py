@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import streamlit as st
 from opel_decode import audit_vault, config_diff, evidence_archive as e, menu_studio
-from opel_decode.ui_language import t
+from opel_decode.ui_language import t, option_formatter
 
 def read(f,limit):
     if f.size>limit:
@@ -88,7 +88,7 @@ def render_verify():
 def render_evidence_lab():
     st.header("IPC Evidence Lab")
     st.warning(t("Nur Offline-Analyse und Datensicherung. Kein Fahrzeug-Schreibzugriff."))
-    mode=st.radio(t("Werkzeug"),["XML-Vergleich","Archiv verschlüsseln","Archiv prüfen"],format_func=t,key="evidence_mode")
+    mode=st.radio(t("Werkzeug"),["XML-Vergleich","Archiv verschlüsseln","Archiv prüfen"],format_func=option_formatter(),key="evidence_mode")
     if mode=="XML-Vergleich":
         render_diff()
     elif mode=="Archiv verschlüsseln":
