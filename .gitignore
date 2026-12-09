@@ -36,3 +36,6 @@ original_export.bin
 after_export.bin
 
 ipc_gesture_analysis.json
+
+can_flight_recorder.json
+flight_signal.csv
