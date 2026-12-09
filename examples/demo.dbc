@@ -1,0 +1,8 @@
+VERSION "Synthetic demo only - not Opel"
+NS_ :
+BS_:
+BU_: DemoECU
+BO_ 291 SyntheticTelemetry: 8 DemoECU
+ SG_ EngineRPM : 0|16@1+ (0.25,0) [0|16383.75] "rpm" DemoECU
+ SG_ Coolant : 16|8@1+ (1,-40) [-40|215] "degC" DemoECU
+ SG_ Speed : 24|8@1+ (1,0) [0|255] "km/h" DemoECU

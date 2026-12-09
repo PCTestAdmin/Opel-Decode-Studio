@@ -1,0 +1,149 @@
+"""Local Streamlit workbench. Run with streamlit run app.py."""
+import json
+from pathlib import Path
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+from opel_decode import binary, canlog, diagnostics
+
+st.set_page_config(page_title="Opel Decode Studio 2", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 2.0")
+st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
+st.sidebar.header("Analyse-Module")
+page=st.sidebar.radio("Workspace",["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Über das Tool"])
+st.sidebar.info("Keine Verbindung zum Fahrzeug, keine Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten.")
+ROOT=Path(__file__).parent
+
+def export(data,name):
+    st.download_button("JSON exportieren",json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False),name+".json","application/json",key=name+"_json")
+
+def table(rows,name):
+    if not rows:
+        st.info("Keine Datensätze."); return
+    df=pd.DataFrame(rows)
+    st.dataframe(df.head(5000),use_container_width=True,hide_index=True)
+    st.caption(f"{len(df):,} Datensätze · Ansicht max. 5.000")
+    st.download_button("CSV exportieren",df.to_csv(index=False).encode("utf-8"),name+".csv","text/csv",key=name+"_csv")
+
+def upload(file,limit):
+    if file.size>limit:
+        raise ValueError(f"Datei größer als {limit} Bytes")
+    return file.getvalue()
+
+def text_file(file,limit):
+    return upload(file,limit).decode("utf-8-sig")
+
+def metrics(items):
+    for col,(label,value) in zip(st.columns(len(items)),items):
+        col.metric(label,value)
+
+def demo_log():
+    return (ROOT/"examples"/"demo.log").read_text(encoding="utf-8")
+
+def plot_signals(rows):
+    if not rows:
+        return
+    df=pd.DataFrame(rows)
+    df["series"]=df["id"]+" / "+df["signal"]
+    series=st.selectbox("Messsignal",sorted(df.series.unique()),key="series_choice")
+    d=df[df.series==series].copy()
+    x="timestamp" if d.timestamp.notna().all() and d.timestamp.is_monotonic_increasing else "line"
+    st.plotly_chart(px.line(d,x=x,y="value",markers=len(d)<100,
+                            labels={"value":str(d.unit.iloc[0] or "Wert")}),use_container_width=True)
+    metrics([("Minimum",f"{d.value.min():.3f}"),("Maximum",f"{d.value.max():.3f}"),
+             ("Mittelwert",f"{d.value.mean():.3f}")])
+
+try:
+    if page=="CAN / DBC Studio":
+        st.header("CAN / DBC Signal Studio")
+        st.caption("DBC-Definitionen liefern die Signalpositionen, Byte-Reihenfolge, Skalierung und Einheiten. Keine Opel-Signalbelegung wird geraten.")
+        demo=st.checkbox("Synthetische Demo-Daten verwenden",value=True)
+        a,b=st.columns(2)
+        logfile=a.file_uploader("candump-Log",type=["log","txt"])
+        dbcfile=b.file_uploader("DBC-Datei",type=["dbc"])
+        if logfile or demo:
+            log=text_file(logfile,canlog.MAX_LOG) if logfile else demo_log()
+            frames,errors,total=canlog.parse(log)
+            stat=canlog.statistics(frames)
+            metrics([("Frames",stat["frames"]),("CAN-IDs",stat["unique_ids"]),
+                     ("Parserfehler",total),("Zeitfenster (s)",round(stat["duration_s"],3) if stat["duration_s"] is not None else "–")])
+            if stat["frames_by_id"]:
+                d=pd.DataFrame(list(stat["frames_by_id"].items()),columns=["CAN ID","Frames"]).head(30)
+                st.plotly_chart(px.bar(d,x="CAN ID",y="Frames",title="Top 30 CAN-IDs"),use_container_width=True)
+            with st.expander("Frame-Tabelle / Parserfehler"):
+                table([{"line":f.line,"timestamp":f.timestamp,"id":canlog.key(f),"data":f.data.hex(" ").upper()} for f in frames],"frames")
+                st.json(errors)
+            export({**stat,"errors":errors,"error_count":total},"can_statistics")
+            if dbcfile or (demo and not logfile):
+                dbc=text_file(dbcfile,2*1024*1024) if dbcfile else (ROOT/"examples"/"demo.dbc").read_text()
+                db=canlog.load_dbc(dbc)
+                result=canlog.decode(frames,db)
+                metrics([("DBC-Nachrichten",len(db.messages)),("Dekodierte Frames",result["decoded_frames"]),
+                         ("Unbekannte Frames",result["unknown_frames"]),("Dekodierfehler",result["error_count"])])
+                plot_signals(result["signals"])
+                table(result["signals"],"signals")
+                export(result,"dbc_decode")
+                with st.expander("Dekodierfehler"):
+                    st.json(result["errors"])
+            else:
+                st.info("Eigene DBC laden, um physikalische Signale zu dekodieren.")
+    elif page=="Diagnose / ISO-TP":
+        st.header("Diagnose Payload Inspector")
+        payload=st.text_input("OBD / UDS Antwort (Hex)","41 0C 1A F8")
+        if payload.strip():
+            r=diagnostics.decode(payload)
+            if r["type"]=="signal":
+                st.metric(r["name"],f'{r["value"]:.3f} {r["unit"]}')
+            st.json(r)
+            export(r,"payload")
+        st.divider()
+        f=st.file_uploader("CAN-Diagnoselog",type=["log","txt"],key="diag_log")
+        raw=st.text_area("Oder Log einfügen",demo_log(),height=170)
+        result=diagnostics.analyze_log(text_file(f,canlog.MAX_LOG) if f else raw)
+        metrics([("Antworten",len(result["responses"])),("Parserfehler",result["parse_error_count"]),
+                 ("Transportfehler (Anzeige)",len(result["transport_errors"]))])
+        table(result["responses"],"diagnostic_responses")
+        with st.expander("Transport-/Parserfehler"):
+            st.json({"parser":result["parse_errors"],"transport":result["transport_errors"]})
+        export(result,"diagnostics")
+    elif page=="ECU Binary Lab":
+        st.header("ECU Binary Lab")
+        a,b=st.columns(2)
+        fa=a.file_uploader("Originaldatei A (max. 32 MiB)",key="a")
+        fb=b.file_uploader("Vergleichsdatei B (optional)",key="b")
+        block=st.select_slider("Entropie-Blockgröße",options=[256,512,1024,4096,16384,65536],value=4096)
+        if fa:
+            data=upload(fa,binary.LIMIT)
+            report=binary.analyze(data,block)
+            metrics([("Bytes",len(data)),("Entropie",round(report["entropy"],4)),
+                     ("00-Anteil",f'{report["zero_percent"]:.2f}%'),("FF-Anteil",f'{report["ff_percent"]:.2f}%')])
+            st.code(report["sha256"],language=None)
+            st.caption("CRC32 der gesamten Datei: "+report["crc32"]+" (kein ECU-interner Prüfsummenalgorithmus)")
+            st.plotly_chart(px.line(pd.DataFrame(report["blocks"]),x="offset",y="entropy",title="Block-Entropie",range_y=[0,8]),use_container_width=True)
+            st.plotly_chart(px.bar(x=list(range(256)),y=report["histogram"],labels={"x":"Bytewert","y":"Häufigkeit"},title="Byte-Histogramm"),use_container_width=True)
+            offset_text=st.text_input("Hex-Offset","0")
+            try:
+                offset=int(offset_text,16)
+                st.code(binary.hexdump(data,offset,256),language=None)
+            except ValueError as exc:
+                st.warning(str(exc))
+            with st.expander("ASCII-Strings (keine verifizierte ECU-ID)"):
+                report["strings"]=binary.strings(data)
+                table(report["strings"],"ascii_strings")
+            if fb:
+                diff=binary.compare(data,upload(fb,binary.LIMIT))
+                metrics([("Geänderte Bytes",diff["changed_bytes"]),("Abweichung",f'{diff["changed_percent"]:.3f}%'),("Differenzbereiche",diff["region_count"])])
+                st.caption("Vergleich gleicher Offsets; keine automatische Ausrichtung bei Verschiebungen.")
+                table(diff["regions"],"diff_regions")
+                if diff["truncated"]:
+                    st.warning("Regionenliste gekürzt; Gesamtzahl bleibt vollständig.")
+                report["diff"]=diff
+            export(report,"binary_analysis")
+        else:
+            st.info("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses.")
+    else:
+        st.header("Über Opel Decode Studio")
+        st.markdown("**Version 2.0** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.")
+        st.warning("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar.")
+except Exception as exc:
+    st.error(str(exc))
