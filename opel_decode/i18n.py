@@ -430,3 +430,34 @@ EN.update({
   "Für physikalische Messwerte eine passende DBC laden.": "Load a matching DBC for physical measurements.",
   "**Version 3.1** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.1** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "1 · Taste loslassen": "1 · Release button",
+  "2 · Taste gedrückt halten": "2 · Hold button",
+  "3 · Taste loslassen": "3 · Release button",
+  "4 · Taste erneut gedrückt halten": "4 · Hold button again",
+  "5 · Taste wieder loslassen": "5 · Release button again",
+  "Nur am sicher abgestellten Fahrzeug: Motor aus, Feststellbremse angezogen. Keine Steuerung von Licht, Tempomat oder IPC.": "Only while safely parked: engine off, parking brake applied. No control of lights, cruise control or IPC.",
+  "Bezeichnung der getesteten Taste": "Tested button label",
+  "Dateien": "Files",
+  "Vgate BLE (experimentell)": "Vgate BLE (experimental)",
+  "Nur eine Taste testen. Alle anderen Bedienelemente unverändert lassen. Kandidaten sind Korrelationen, keine bestätigten Opel-Signale.": "Test one button only. Leave all other controls unchanged. Candidates are correlations, not verified Opel signals.",
+  "BLE-Monitoring ist nicht am iCar Pro verifiziert. Nur nach unabhängiger Prüfung des lautlosen Adapterbetriebs und des korrekten Standard-CAN-Netzes verwenden. Keine SW-CAN-Unterstützung behauptet.": "BLE monitoring is unverified on iCar Pro. Use only after independent verification of silent adapter operation and the correct standard CAN network. No SW-CAN support claimed.",
+  "Zuerst Adapter suchen.": "Scan for an adapter first.",
+  "Fahrzeug steht sicher; Adapter-Silent-Modus und Bus wurden unabhängig verifiziert.": "Vehicle safely parked; adapter silent mode and bus independently verified.",
+  "Vor jeder Aufnahme den angezeigten Tastenzustand herstellen und bis zum Ende halten. Die Messphase dauert vier Sekunden, zusätzlich zur Verbindungszeit.": "Set the indicated button state before each capture and hold it until completion. The measurement lasts four seconds plus connection time.",
+  "Lernaufnahmen zurücksetzen": "Reset learning captures",
+  "Aufzeichnung vorhanden": "Capture available",
+  "CAN-Aufzeichnung speichern": "Save CAN capture",
+  "Aufnehmen": "Capture",
+  "Tastenzustand halten – Aufnahme läuft …": "Hold button state – capture in progress …",
+  "Alle fünf Aufzeichnungen werden benötigt.": "All five captures are required.",
+  "Passende Kandidaten": "Matching candidates",
+  "Vergleichbare Kanäle": "Comparable channels",
+  "Kein wiederholbares Bitmuster gefunden. Das Signal könnte auf einem anderen Bus liegen oder anders kodiert sein.": "No repeatable bit pattern found. The signal may be on another bus or encoded differently.",
+  "Mehrere Kandidaten sind möglich. Eine weitere unabhängige Aufnahme kann einen Kandidaten prüfen, aber nicht seine OEM-Bedeutung beweisen.": "Multiple candidates are possible. A further independent capture can check a candidate but cannot prove its OEM meaning.",
+  "Kandidat prüfen": "Check candidate",
+  "Unabhängige Kontrollaufnahme": "Independent verification capture",
+  "Kontrollaufnahme starten": "Start verification capture",
+  "**Version 3.2** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.2** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
