@@ -1,6 +1,16 @@
-# ⚡ Opel Decode Studio 2.5
+# ⚡ Opel Decode Studio 2.6
 
 A local automotive data workbench for read-only diagnostics and binary forensics. **Python engine + Streamlit dashboard + CLI + standalone offline edition.**
+
+## IPC Before / After & Undo (2.6)
+
+New workspace **IPC Vorher / Nachher & Undo**. Record menu states and optional exact documented parameter names and raw values from an authorized diagnostic export or direct observation. Create a timestamped baseline **before** external coding, save its JSON file locally, then independently capture a second snapshot after the work. The baseline is copied and not overwritten by editing desired values; imported snapshots are SHA-256 integrity checked. Hashes do not prove source authenticity. No vehicle write or automatic ECU configuration read is implemented.
+
+The comparison shows original, desired and subsequently observed states separately. Exact raw values are retained as text, not converted to coding bytes. Differing values and unrequested changes (when a desired-state list exists) are flagged; missing, contradictory or non-comparable evidence remains unknown. Compare optional hardware/software identification and use the same private vehicle alias. The reversal work order lists documented original states for changed records; raw reversal hints require the same named parameter and both values. Conflicting identification blocks the reversal list; missing identification requires manual review. Save the original, after snapshot and complete change journal separately. Session state alone is not durable.
+
+These are evidence and manual recovery notes, not a complete restorable ECU backup or an executable coding file. Do not assume a manual observation proves successful programming. The exact UDD coding map, supported adapter/transport, real configuration readback and tested recovery path are still required before any programming implementation. Keep vehicle-specific files private; common default export names are gitignored, but renamed copies are not automatically protected.
+
+Tests cover exact raw-value preservation, independent snapshots, integrity checks, unknown originals, identity conflicts, nonmatching parameters and unintended changes.
 
 ## OPC & UDD Menu Studio (2.5)
 
