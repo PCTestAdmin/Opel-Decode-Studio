@@ -95,7 +95,7 @@ def inspect_xml(data):
         states={bool_state(v) for v in vals}
         state="unknown" if not states else next(iter(states)) if len(states)==1 else "conflict"
         for name in sorted(matched):
-            rows.append({"parameter":name,"feature":HINTS[name],"node":n,"state":state,
+            rows.append({"parameter":name,"feature":HINTS[name],"node":n,"state":state,"raw_values":sorted(set(vals)),
                          "mapping":"Other GM generation; not verified for UDD"})
     summary={}
     for feature in set(r["feature"] for r in rows):
