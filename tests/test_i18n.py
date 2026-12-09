@@ -49,3 +49,15 @@ def test_gesture_lab_navigation():
     app.sidebar.selectbox(key="ui_language").set_value("en").run()
     assert not app.exception and not app.error
     assert any("Recorded data analysis only" in w.value for w in app.warning)
+
+
+def test_flight_recorder_demo():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("CAN Flight Recorder").run()
+    assert not app.exception and not app.error
+    assert any(h.value=="CAN Flight Recorder" for h in app.header)
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception and not app.error
+    assert any(x.value=="Events" for x in app.metric if False) if False else any(x.label=="Events" for x in app.metric)
