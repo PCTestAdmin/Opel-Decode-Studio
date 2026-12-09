@@ -73,3 +73,14 @@ def test_readback_order(tmp_path):
     db,cid=create(tmp_path)
     db.append(cid,ordered(snap("enabled","01"),2022),db.read(cid)[-1]["sha256"])
     with pytest.raises(ValueError):db.append(cid,ordered(snap("enabled","01"),2021),db.read(cid)[-1]["sha256"])
+
+
+def test_missing_unrequested_observation(tmp_path):
+    db=v.Vault(tmp_path/"audit.sqlite")
+    a=ordered(snap("disabled","00"),2020)
+    a["records"]["eco"]={"state":"enabled","parameter":"P_ECO","raw_value":"01"}
+    a["sha256"]=h.digest({k:x for k,x in a.items() if k!="sha256"})
+    cid=db.create(a,{"performance":True})
+    db.append(cid,ordered(snap("enabled","01"),2021),db.read(cid)[-1]["sha256"])
+    r=v.review(db.read(cid))
+    assert not r["rollback_hints"] and any("eco" in x for x in r["rollback_blockers"])
