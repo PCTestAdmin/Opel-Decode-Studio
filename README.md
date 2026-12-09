@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 2.8.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 2.9.0 | Python 3.10+ | Deutsch / English | Local-first
 
 A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedicated Insignia A UDD workflow.
 
@@ -17,6 +17,7 @@ A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedi
 - **OPC & UDD Menu Studio** - inspect and plan hidden menu options.
 - **BLE Workshop Pro** - Vgate iCar Pro discovery and signal recording.
 - **IPC Safety Vault** - before/after evidence, original values and revision history.
+- **IPC Evidence Lab** - named XML comparisons and AES-256-GCM encrypted archives.
 
 ## Quick start
 
@@ -30,6 +31,7 @@ A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedi
 - [Installation and user guide](docs/USER-GUIDE.md)
 - [Safety Vault and OPC customization](docs/IPC-SAFETY.md)
 - [Vgate BLE and Insignia UDD](docs/BLE-AND-UDD.md)
+- [Evidence Lab and encrypted archives](docs/EVIDENCE-LAB.md)
 - [Standalone HTML edition](docs/LEGACY.md)
 
 ## Safety first
