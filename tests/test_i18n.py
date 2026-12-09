@@ -60,4 +60,4 @@ def test_flight_recorder_demo():
     assert any(h.value=="CAN Flight Recorder" for h in app.header)
     app.sidebar.selectbox(key="ui_language").set_value("en").run()
     assert not app.exception and not app.error
-    assert any(x.value=="Events" for x in app.metric if False) if False else any(x.label=="Events" for x in app.metric)
+    assert any(x.label=="Events" for x in app.metric)
