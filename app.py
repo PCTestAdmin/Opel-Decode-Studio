@@ -7,12 +7,13 @@ import streamlit as st
 from opel_decode import binary, canlog, diagnostics, cluster
 from cluster_ui import render_cluster
 from customizer_ui import render_customizer
+from workshop_ui import render_workshop
 
-st.set_page_config(page_title="Opel Decode Studio 2.3", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 2.3")
+st.set_page_config(page_title="Opel Decode Studio 2.4", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 2.4")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.header("Analyse-Module")
-page=st.sidebar.radio("Workspace",["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","Über das Tool"])
+page=st.sidebar.radio("Workspace",["CAN / DBC Studio","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","Vgate BLE Workshop Pro","Über das Tool"])
 st.sidebar.info("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten.")
 ROOT=Path(__file__).parent
 
@@ -108,6 +109,8 @@ try:
         with st.expander("Transport-/Parserfehler"):
             st.json({"parser":result["parse_errors"],"transport":result["transport_errors"]})
         export(result,"diagnostics")
+    elif page=="Vgate BLE Workshop Pro":
+        render_workshop()
     elif page=="Insignia A UDD Customizer":
         render_customizer()
     elif page=="Instrument Cluster Lab":
@@ -149,7 +152,7 @@ try:
             st.info("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses.")
     else:
         st.header("Über Opel Decode Studio")
-        st.markdown("**Version 2.3** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.")
+        st.markdown("**Version 2.4** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.")
         st.warning("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar.")
 except Exception as exc:
     st.error(str(exc))
