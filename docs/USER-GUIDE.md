@@ -1,5 +1,10 @@
 # User guide
 
+## Language / Sprache (2.8)
+
+Select **Sprache / Language** in the sidebar: Deutsch or English. Navigation, primary controls, menu labels, safety notices and selected sensor names are localized. The choice applies to the current session. Technical fields, raw diagnostic values, JSON/CSV schemas, low-level exception messages and the legacy standalone HTML edition retain their original format. Some unkeyed widgets may reset when changing language; save evidence before switching. Adding languages: extend `opel_decode/i18n.py` and the language selector, and test the presentation without modifying stored values.
+
+
 ## Quick start (Python 3.10+)
 
 Windows: run `start-windows.bat`. Linux/macOS: `sh start-linux.sh`. Both create a virtual environment and install the GUI dependencies.
