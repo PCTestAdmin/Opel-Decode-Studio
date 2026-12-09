@@ -88,6 +88,6 @@ def render_customizer():
     else:
         st.warning(t("Identifikation unvollständig oder widersprüchlich."))
     for reason in plan["blocking_reasons"]:
-        st.write("• "+reason)
+        st.write("• "+t(reason))
     st.error(t("Schreiben gesperrt: Das firmware-spezifische UDD-Profil und ein geprüfter Wiederherstellungsweg fehlen."))
     st.download_button(t("Änderungswünsche als JSON speichern"),json.dumps(plan,ensure_ascii=False,indent=2),"ipc_customization_request.json","application/json",key="udd_plan")
