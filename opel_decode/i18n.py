@@ -646,3 +646,27 @@ DE.update({
 })
 
 EN["Identifikation dokumentiert; kein passendes Firmware-Layout verifiziert."]="Identification documented; no matching firmware layout verified."
+
+EN.update({
+  "Forschungsreferenzen": "Research references",
+  "DID-Originalsicherung": "DID original backup",
+  "DID-Blockvergleich": "DID block comparison",
+  "Referenzdateien und Erfahrungsberichte; keine Firmware-Kompatibilitätsbestätigung.": "Reference files and owner reports; no firmware compatibility confirmation.",
+  "Designvarianten aus Erfahrungsberichten": "Reported design variants",
+  "Astra J: veröffentlichte XML-Standardwerte, keine Fahrzeugauslesung.": "Astra J: published XML defaults, not vehicle readback.",
+  "Astra-J-Referenzvergleich nur im Astra-J-Profil verfügbar.": "Astra J reference comparison is available only in the Astra J profile.",
+  "Nur bereits aufgezeichnete vollständige positive Antworten. Keine Live-Abfrage.": "Previously recorded complete positive responses only. No live query.",
+  "Eine vollständige DID-Antwort je Zeile": "One complete DID response per line",
+  "Antworten und Kennungen gehören laut meiner Dokumentation zum gleichen Fahrzeug und Steuergerät.": "According to my documentation, the responses and identifiers belong to the same vehicle and control unit.",
+  "Originalblöcke sichern": "Save original blocks",
+  "Byteunterschiede ohne Zuordnung zu Codierfunktionen; keine Rückschreibdaten.": "Byte differences without coding-function attribution; no write-back data.",
+  "Wartungsanzeige": "Maintenance display",
+  "G-Kraft-Standardanzeige": "G-force default display",
+  "Verbrauchsstatistik": "Fuel consumption statistics",
+  "Kompass": "Compass",
+  "HUD-Verkehrszeichenseite": "HUD road sign page",
+  "Navigationsbasierte Tempolimitanzeige": "Navigation-based speed limit display",
+  "reported_untested": "Reported, untested",
+  "reported_behavior": "Reported behavior"
+})
+DE.update({"reported_untested":"Berichtet, ungetestet","reported_behavior":"Verhalten berichtet"})
