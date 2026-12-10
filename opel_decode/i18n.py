@@ -490,3 +490,21 @@ EN.update({
   "Ereignisliste auf 5.000 Einträge begrenzt; Gesamtzahl bleibt vollständig.": "Event list limited to 5,000 entries; total count remains complete.",
   "**Version 3.3** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.3** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "Experimenteller BLE-Monitor. Nur nach unabhängiger Prüfung des Silent-Modus und des richtigen CAN-Netzes am sicher abgestellten Fahrzeug verwenden.": "Experimental BLE monitor. Use only while safely parked after independent validation of silent mode and the correct CAN network.",
+  "Beobachtungsdauer (s)": "Observation duration (s)",
+  "Live-Beobachtung starten": "Start live observation",
+  "Vorläufige Beobachtungen. BLE-Empfangszeit ist keine CAN-Zeit; keine Haltezeitsteuerung.": "Provisional observations. BLE arrival time is not CAN time; no hold-time control.",
+  "Letzte abgeschlossene Beobachtung; alle aktuellen Zustände sind unbekannt.": "Last completed observation; all current states are unknown.",
+  "Virtuelles Zusatzmenü aus SET/RES-Profilen und sechs dokumentierten DBC-Signalen. Nur zeitgestempelte Aufzeichnungen.": "Virtual additional menu from SET/RES profiles and six documented DBC signals. Timestamped recordings only.",
+  "Zwei unterschiedliche Tastenprofile laden.": "Load two different button profiles.",
+  "SET und RES müssen verschiedene Profile sein.": "SET and RES must be different profiles.",
+  "Virtuelles Zusatzmenü": "Virtual additional menu",
+  "Nur Wiedergabe des gewählten Zeitpunkts. Keine Änderung am originalen Tacho.": "Replay of the selected point only. No change to the original cluster.",
+  "Keine Steuerung des originalen Kombiinstruments oder anderer Fahrzeugfunktionen.": "No control of the original cluster or other vehicle functions.",
+  "Live-Beobachtung (experimentell)": "Live observation (experimental)",
+  "Virtuelle Menü-Wiedergabe": "Virtual menu replay",
+  "Zuerst Tastenprofile aus dem Learner laden.": "Load button profiles from the Learner first.",
+  "**Version 3.4** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.4** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
