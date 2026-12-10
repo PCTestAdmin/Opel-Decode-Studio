@@ -53,3 +53,5 @@ button_replay.json
 
 live_button_observation.json
 profile_gesture_replay.json
+
+socketcan_button_observation.json
