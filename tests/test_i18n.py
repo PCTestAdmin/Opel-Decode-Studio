@@ -110,3 +110,17 @@ def test_udd_readiness_navigation():
     app.sidebar.selectbox(key="ui_language").set_value("en").run()
     assert not app.exception
     assert any("Actual UDD coding and menu navigation are unavailable." in x.value for x in app.error)
+
+
+def test_opel_center_navigation():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("Opel Vehicle Center").run()
+    assert not app.exception and not app.error
+    assert any(h.value=="Opel Vehicle Center" for h in app.header)
+    models=app.selectbox(key="opel_model").options
+    assert "Insignia A" in models and "Astra K" in models and "Corsa F" in models and "Golf" not in models
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception and not app.error
+    assert any("Enter a vehicle alias first." in x.value for x in app.info)
