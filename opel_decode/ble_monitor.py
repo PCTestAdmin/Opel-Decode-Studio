@@ -58,7 +58,7 @@ class MonitorBuffer:
         if b">" in self.data:
             self.done.set()
 
-async def capture_session(session,rate,seconds=4):
+async def capture_session(session,rate,seconds=4,observer=None):
     if rate not in (250,500) or not 0<seconds<=8:
         raise ValueError("Confirmed standard CAN bitrate and bounded window required")
     # All commands configure the adapter itself, not the vehicle. Do not start
@@ -78,12 +78,38 @@ async def capture_session(session,rate,seconds=4):
     try:
         started=True
         await write(b"ATMA\r")
-        try:
-            await asyncio.wait_for(buf.done.wait(),seconds)
-        except asyncio.TimeoutError:
-            pass
+        if observer is None:
+            try:
+                await asyncio.wait_for(buf.done.wait(),seconds)
+            except asyncio.TimeoutError:
+                pass
+            else:
+                raise OSError("Monitor stopped early or overflowed; capture discarded")
         else:
-            raise OSError("Monitor stopped early or overflowed; capture discarded")
+            # Process complete lines only, on the running event loop, not in
+            # the BLE notification callback. Host arrival is not bus timing.
+            loop=asyncio.get_running_loop()
+            start=loop.time()
+            offset=0
+            while True:
+                if buf.done.is_set() or not client.is_connected:
+                    raise OSError("Monitor stopped early or disconnected; observations discarded")
+                data=bytes(buf.data)
+                boundary=max(data.rfind(b"\r"),data.rfind(b"\n"))+1
+                if boundary>offset:
+                    part=data[offset:boundary]
+                    offset=boundary
+                    if part.strip():
+                        log=parse_monitor(part+b">")
+                        frames,_,errors=canlog.parse(log)
+                        if errors:
+                            raise ValueError("Invalid live monitor frames")
+                        observer(frames,loop.time()-start)
+                observer([],loop.time()-start)
+                remaining=seconds-(loop.time()-start)
+                if remaining<=0:
+                    break
+                await asyncio.sleep(min(.1,remaining))
         # ELM monitor terminates on any received character. Space is deliberately
         # not a carriage return (which could repeat an earlier command).
         await write(b" ")
@@ -100,7 +126,7 @@ async def capture_session(session,rate,seconds=4):
         session.buffer=None
         session.failed=True  # no reuse of a streaming session
 
-async def capture(address,rate):
+async def capture(address,rate,seconds=4,observer=None):
     if not isinstance(address,str) or not 1<=len(address)<=64:
         raise ValueError("Select an adapter from the scan")
     if rate not in (250,500):
@@ -114,7 +140,7 @@ async def capture(address,rate):
         session=vgate_ble.ElmSession(client,notify,write)
         await client.start_notify(notify,session.receive)
         try:
-            return await capture_session(session,rate)
+            return await capture_session(session,rate,seconds,observer)
         finally:
             if client.is_connected:
                 await client.stop_notify(notify)
