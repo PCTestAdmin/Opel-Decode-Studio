@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import pytest
 from opel_decode import personalization as p, multibrand as v
 
@@ -13,8 +14,10 @@ def after(b,value="on"):
     a=copy.deepcopy(b["observation"])
     a["records"][0]["original"]=value
     a["captured_utc"]="2099-01-01T00:00:00+00:00"
+    raw=b"example independent after export"
+    a["source_sha256"]=hashlib.sha256(raw).hexdigest()
     a["sha256"]=v.digest({k:x for k,x in a.items() if k!="sha256"})
-    return p.backup(a,b"example original")
+    return p.backup(a,raw)
 
 def test_catalog_no_oem_claim():
     rows=p.catalog("Astra K")
@@ -48,3 +51,12 @@ def test_duplicate_and_wrong_module():
     row={"parameter":"X","original":"0","choices":["0","1"],"feature":"performance"}
     with pytest.raises(ValueError):p.make_observation(v1,"BCM","H","S",[row],b"x")
     with pytest.raises(ValueError):p.make_observation(v1,"IPC","H","S",[row,row],b"x")
+
+
+def test_conflicting_same_source():
+    b=original()
+    a=copy.deepcopy(b["observation"])
+    a["records"][0]["original"]="on"
+    a["captured_utc"]="2099-01-01T00:00:00+00:00"
+    a["sha256"]=v.digest({k:x for k,x in a.items() if k!="sha256"})
+    with pytest.raises(ValueError):p.compare(b,p.backup(a,b"example original"),{})
