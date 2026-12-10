@@ -6,6 +6,7 @@ import streamlit as st
 from opel_decode import live_buttons as l, button_profiles as p, ble_monitor, vgate_ble, canlog, cluster
 from opel_decode.ui_language import t, option_formatter
 import hashlib
+from opel_decode import socketcan_monitor
 
 GUARDS={"light_off":"Lichtschalter AUS (1 = AUS)","ignition_on":"Zündung (1 = an)",
         "cruise_active":"Tempomat aktiv (1 = aktiv)","parking_brake":"Feststellbremse (1 = angezogen)",
@@ -95,11 +96,49 @@ def render_gesture(profiles):
     st.dataframe(pd.DataFrame(events),hide_index=True)
     st.download_button(t("JSON-Bericht speichern"),json.dumps(report,indent=2),"profile_gesture_replay.json","application/json",key="bridge_export")
 
+def render_socketcan(profiles):
+    st.warning(t("Linux SocketCAN: nur mit geeignetem, bereits eingerichtetem und unabhängig geprüftem Listen-only-Interface. Kein automatischer Buswechsel."))
+    interface=st.text_input(t("CAN-Interface"),value="can0",key="socketcan_interface")
+    seconds=st.slider(t("Beobachtungsdauer (s)"),10,300,30,key="socketcan_seconds")
+    if st.button(t("Interface prüfen"),key="socketcan_check"):
+        st.json(socketcan_monitor.inspect(interface))
+    ready=st.checkbox(t("Fahrzeug steht sicher; Adapter-Silent-Modus und Bus wurden unabhängig verifiziert."),key="socketcan_ready")
+    if st.button(t("Live-Beobachtung starten"),disabled=not ready,key="socketcan_start"):
+        st.session_state.pop("socketcan_report",None)
+        view=st.empty()
+        def observe(report):
+            view.table(pd.DataFrame([{"button":k,"state":v} for k,v in report["states"].items()]))
+        report=socketcan_monitor.monitor(interface,profiles,seconds,observe)
+        st.session_state["socketcan_report"]=report
+    report=st.session_state.get("socketcan_report")
+    if report and report.get("profile_sha256")==[x["sha256"] for x in profiles] and report["interface_check"]["interface"]==interface:
+        st.caption(t("Letzte abgeschlossene Beobachtung; alle aktuellen Zustände sind unbekannt."))
+        st.write("Frames:",report["frames_received"],"End:",report["end_reason"])
+        st.dataframe(pd.DataFrame(report["events"]),hide_index=True)
+        st.download_button(t("JSON-Bericht speichern"),json.dumps(report,indent=2),"socketcan_button_observation.json","application/json",key="socketcan_export")
+
+def render_readiness():
+    st.subheader(t("Bereitschaft für originales UDD"))
+    st.error(t("Echte UDD-Codierung und Menünavigation sind nicht verfügbar."))
+    st.caption("Insignia A 2017 · UDD 4.2 · 2.0 CDTI 170 PS · Vgate iCar Pro BLE")
+    st.table(pd.DataFrame([
+        {"item":t("Tastenprofile"),"status":t("Am Fahrzeug zu prüfen"),"evidence":t("Nur nach eigener Messung aussagekräftig.")},
+        {"item":t("IPC-Identifikation"),"status":t("Am Fahrzeug zu prüfen"),"evidence":"F188 / F189 / F191"},
+        {"item":t("Passender Adapter und Bus"),"status":t("Am Fahrzeug zu prüfen"),"evidence":t("iCar Pro nicht für OPL Dashboard Options ausgewiesen.")},
+        {"item":t("UDD-Menü-Navigationsprotokoll"),"status":t("Nicht verifiziert"),"evidence":t("Kein belegter fahrzeugspezifischer Weg.")},
+        {"item":t("Vollständiges ECU-Backup und Recovery"),"status":t("Nicht verifiziert"),"evidence":t("Safety Vault ist kein vollständiges Steuergerätebackup.")},
+    ]))
+    st.markdown("[OPL Monitor Dashboard Options](https://www.oplmonitor.eu/en/) · [SocketCAN](https://docs.kernel.org/networking/can.html)")
+    st.caption(t("Diese Übersicht ist eine Entwicklungs-Checkliste, keine Schreibfreigabe."))
+
 def render_live_buttons():
     st.header("Live Steering & Virtual IPC")
     st.warning(t("Keine Steuerung des originalen Kombiinstruments oder anderer Fahrzeugfunktionen."))
     files=st.file_uploader(t("Gespeicherte Tastenprofile (JSON)"),type=["json"],accept_multiple_files=True,key="live_profiles")
-    mode=st.radio(t("Quelle"),["Live-Beobachtung (experimentell)","Virtuelle Menü-Wiedergabe"],format_func=option_formatter(),key="live_mode")
+    mode=st.radio(t("Quelle"),["Live-Beobachtung (experimentell)","Linux SocketCAN","Virtuelle Menü-Wiedergabe","UDD-Bereitschaft"],format_func=option_formatter(),key="live_mode")
+    if mode=="UDD-Bereitschaft":
+        render_readiness()
+        return
     if not files:
         st.info(t("Zuerst Tastenprofile aus dem Learner laden."))
         return
@@ -109,5 +148,7 @@ def render_live_buttons():
     l.bindings(profiles)
     if mode=="Live-Beobachtung (experimentell)":
         render_live(profiles)
+    elif mode=="Linux SocketCAN":
+        render_socketcan(profiles)
     else:
         render_gesture(profiles)
