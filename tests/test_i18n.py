@@ -124,3 +124,16 @@ def test_opel_center_navigation():
     app.sidebar.selectbox(key="ui_language").set_value("en").run()
     assert not app.exception and not app.error
     assert any("Enter a vehicle alias first." in x.value for x in app.info)
+
+
+def test_personalization_navigation():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("Opel Personalization Studio").run()
+    assert not app.exception
+    assert any(h.value=="Opel Personalization Studio" for h in app.header)
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception
+    app.radio(key="personal_mode").set_value("Basic").run()
+    assert any("Load the original backup first." in x.value for x in app.info)
