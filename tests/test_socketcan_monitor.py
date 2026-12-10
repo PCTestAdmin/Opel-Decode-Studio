@@ -20,3 +20,23 @@ def test_frame_decode():
 
 def test_reject_invalid_window():
     with pytest.raises(ValueError):m.monitor("can0",[],301)
+
+
+def test_monitor_closes_after_receive_limit(monkeypatch):
+    from opel_decode import button_learner as b, button_profiles as p
+    def cap(value,tag):
+        return "; "+tag+"\n"+"\n".join(f"can0 123#{value:02X}" for _ in range(3))
+    data={name:cap(1 if name.startswith("press") else 0,name) for name in b.PHASES}
+    profile=p.make_profile("SET","demo",b.analyze(data)["candidates"][0],data,cap(0,"r"),cap(1,"p"),cap(0,"o"))
+    class Receiver:
+        def __enter__(self): return self
+        def __exit__(self,*args): pass
+        def bind(self,address): assert address==("can0",)
+        def settimeout(self,value): pass
+        def recv(self,n): return struct.pack("=IB3x8s",0x123,1,b"\x01"+b"\x00"*7)
+    monkeypatch.setattr(m,"inspect",lambda iface:m.validate_link(entry(),iface))
+    monkeypatch.setattr(m.socket,"socket",lambda *args:Receiver())
+    monkeypatch.setattr(m,"MAX_FRAMES",2)
+    r=m.monitor("can0",[profile],1)
+    assert r["frames_received"]==2 and r["end_reason"]=="frame_limit"
+    assert r["states"]=={"SET":"unknown"} and r["closed"]
