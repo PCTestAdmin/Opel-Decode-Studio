@@ -567,3 +567,49 @@ DE.update({
   "pending": "Ausstehend",
   "permanent": "Permanent"
 })
+
+EN.update({
+  "Offline-Planung. Keine ECU-Codierung oder automatische Wiederherstellung.": "Offline planning. No ECU coding or automatic recovery.",
+  "Funktionskatalog": "Feature catalogue",
+  "Original sichern": "Save original",
+  "Nachher vergleichen": "Compare after",
+  "Steuergerät": "Control unit",
+  "Unveränderter Originalexport (max. 2 MiB)": "Unchanged original export (max. 2 MiB)",
+  "Dokumentierte Parameterliste (JSON)": "Documented parameter list (JSON)",
+  "Hardwarekennung": "Hardware identifier",
+  "Softwarekennung": "Software identifier",
+  "Parameter, Originalwerte und Auswahlwerte wurden aus der autorisierten Dokumentation übernommen.": "Parameters, original values and choices were taken from authorized documentation.",
+  "Parameterliste ist ein eigenes Austauschformat, kein nativer Opel-Codierexport.": "Parameter list is a custom interchange format, not a native Opel coding export.",
+  "Originaldatei und Werte sichern": "Save original file and values",
+  "Zuletzt erstellte Sicherung": "Last created backup",
+  "Originalwert": "Original value",
+  "Anbieterhinweis ist keine Bestätigung der Funktion am ausgewählten Steuergerät.": "Provider information does not confirm the feature on the selected control unit.",
+  "Original-Sicherung (JSON)": "Original backup (JSON)",
+  "Zuerst die Original-Sicherung laden.": "Load the original backup first.",
+  "Keine dokumentierten Funktionszuordnungen; Expert zeigt die Parameterliste.": "No documented feature mappings; Expert displays the parameter list.",
+  "Keine Änderungen ausgewählt.": "No changes selected.",
+  "Unabhängige Nachher-Sicherung (JSON)": "Independent after backup (JSON)",
+  "Rückgängig-Werte sind dokumentierte Hinweise für eine manuelle Prüfung, keine Schreibbefehle.": "Undo values are documented hints for manual review, not write commands.",
+  "Zusätzliche Bordcomputer-Seiten": "Additional trip computer pages",
+  "Ölrestlebensdauer": "Remaining oil life",
+  "Kühlmitteltemperatur": "Coolant temperature",
+  "AdBlue-Anzeige": "AdBlue display",
+  "Anzeige-Design": "Display theme",
+  "Startlogo und Animation": "Startup logo and animation",
+  "Zusätzliche Anzeigesprachen": "Additional display languages",
+  "Begrüßungsbeleuchtung": "Welcome lighting",
+  "Coming-/Leaving-Home-Zeit": "Coming/leaving home duration",
+  "Komfort-Fensterbedienung": "Comfort window operation",
+  "Spiegelanklappung": "Mirror folding",
+  "Spiegel-Komforteinstellungen": "Mirror comfort settings",
+  "Klima-Komfortspeicher": "Climate comfort memory",
+  "provider_lists_model_family": "Provider lists model family",
+  "provider_lists_hmi_2_5_IO5_IO6": "Provider lists HMI 2.5 IO5/IO6",
+  "research_only": "Research only",
+  "**Version 4.1** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 4.1** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
+DE.update({
+  "provider_lists_model_family": "Anbieter nennt Modellfamilie",
+  "provider_lists_hmi_2_5_IO5_IO6": "Anbieter nennt HMI 2.5 IO5/IO6",
+  "research_only": "Nur Entwicklungsziel"
+})
