@@ -27,6 +27,7 @@ class LiveButtons:
     """Host-arrival freshness only; never use for physical hold timing."""
     def __init__(self,profiles):
         self.bindings=bindings(profiles)
+        self.profile_hashes=[x["sha256"] for x in profiles]
         self.states={x["label"]:None for x in profiles}
         self.last={x["label"]:None for x in profiles}
         self.events=[]
@@ -85,7 +86,7 @@ class LiveButtons:
                 "states":{k:"unknown" if v is None else "pressed" if v else "released" for k,v in self.states.items()},
                 "events":list(self.events),"event_count":self.count,
                 "truncated":self.count>p.MAX_EVENTS,"closed":self.closed,
-                "clock":"host arrival, not CAN time","write_enabled":False}
+                "clock":"host arrival, not CAN time","profile_sha256":self.profile_hashes,"write_enabled":False}
 
 def gesture_replay(frames,rows,set_profile,res_profile,safety_mapping):
     """Combine observed button profiles and six documented DBC guard signals.
