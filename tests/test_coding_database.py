@@ -6,9 +6,9 @@ def xml(value,did="00A3"):
     return f'<DID id="{did}" DID="{did}"><Parameter><ParameterName>{P}</ParameterName><Value>{value}</Value></Parameter></DID>'.encode()
 
 def test_catalog():
-    assert len(c.catalog("Insignia A UDD"))==12
+    assert len(c.catalog("Insignia A UDD"))==18
     assert not any(r["profile_match"] or r["firmware_verified"] for r in c.catalog("Insignia A UDD"))
-    assert sum(r["profile_match"] for r in c.catalog("Insignia A UHS"))==3
+    assert sum(r["profile_match"] for r in c.catalog("Insignia A UHS"))==4
 
 def test_xml_and_did():
     r=c.inspect_xml(xml("01"),"Insignia A UDD")["matches"][0]
@@ -42,3 +42,10 @@ def test_did_container_and_invalid_context():
     bad=f'<DID id="wrong"><Parameter name="{P}" value="01"/></DID>'.encode()
     assert c.inspect_xml(good,"Insignia A UDD")["matches"][0]["did_status"]=="matches_source"
     assert c.inspect_xml(bad,"Insignia A UDD")["matches"][0]["did_status"]=="conflict"
+
+def test_definition_context_and_default():
+    data=b'<ModificationItem IDREF="DID00a1"><Parameter><ParameterName>P_NG_PERFORMANCE_APPLICATION_ENABLE</ParameterName><ParamDefaultValue>01</ParamDefaultValue><BitLength>1</BitLength><Value>00</Value></Parameter></ModificationItem>'
+    r=c.inspect_xml(data,"Insignia A UDD")["matches"][0]
+    assert r["did_status"]=="matches_source"
+    assert r["definition_defaults"]==["01"] and r["definition_bit_lengths"]==["1"]
+    assert r["observation_status"]=="definition_only"
