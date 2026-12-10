@@ -50,3 +50,6 @@ press_b.log
 steering_button_profile*.json
 button_events.csv
 button_replay.json
+
+live_button_observation.json
+profile_gesture_replay.json
