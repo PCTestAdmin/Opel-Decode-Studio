@@ -151,3 +151,16 @@ def test_coding_database_navigation():
     assert not app.exception and not app.error
     app.radio(key="coding_mode").set_value("DID-Explorer").run()
     assert not app.exception and not app.error
+
+
+def test_research_reference_navigation():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("Opel Coding Database").run()
+    app.radio(key="coding_mode").set_value("Forschungsreferenzen").run()
+    assert not app.exception and not app.error
+    app.selectbox(key="coding_profile").set_value("Astra J 2014 IPC").run()
+    assert not app.exception and not app.error
+    app.radio(key="coding_mode").set_value("DID-Originalsicherung").run()
+    assert not app.exception and not app.error
