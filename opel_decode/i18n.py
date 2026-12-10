@@ -528,3 +528,42 @@ EN.update({
   "UDD-Bereitschaft": "UDD readiness",
   "**Version 3.5** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.5** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "Fahrzeugprofil laden (JSON)": "Load vehicle profile (JSON)",
+  "Opel-Baureihe": "Opel model series",
+  "Baujahr": "Model year",
+  "Antriebsart": "Powertrain",
+  "Dokumentierter physischer OBD-Endpunkt": "Documented physical OBD endpoint",
+  "Sonstiger Opel": "Other Opel",
+  "Fehler gespeichert": "Stored codes",
+  "Fehler ausstehend": "Pending codes",
+  "Permanente Fehler": "Permanent codes",
+  "— bedeutet unbekannt, nicht fehlerfrei.": "— means unknown, not fault-free.",
+  "Abgasbezogene Prüfbereitschaft; keine HU/AU-Bescheinigung.": "Emissions monitor readiness; not a roadworthiness or emissions certificate.",
+  "Nur Opel-Fahrzeugprofile. Baureihenauswahl ist keine bestätigte Hardwarekompatibilität. Standardisierte OBD-Diagnose, keine Codierung.": "Opel vehicle profiles only. Model selection does not establish hardware compatibility. Standard OBD diagnostics, no coding.",
+  "Fahrzeug & Diagnose": "Vehicle & diagnostics",
+  "Diagnosevergleich": "Diagnostics comparison",
+  "Signalbibliothek": "Signal library",
+  "Diagnosebericht A": "Diagnostic report A",
+  "Diagnosebericht B": "Diagnostic report B",
+  "Zuerst ein Fahrzeugkürzel angeben.": "Enter a vehicle alias first.",
+  "Eigene DBC prüfen und mit dem Fahrzeugprofil verknüpfen. Keine automatische OEM-Signalerkennung.": "Inspect your own DBC and link it to the vehicle profile. No automatic OEM signal identification.",
+  "OBD-Antworten importieren": "Import OBD responses",
+  "Vollständige OBD-Antworten ohne CAN-Header oder ISO-TP-PCI eingeben. Keine Rohbefehle senden.": "Enter complete OBD responses without CAN headers or ISO-TP PCI. No raw commands are sent.",
+  "Reine Elektrofahrzeuge benötigen eigene dokumentierte Diagnoseprofile; kein Standardscan angeboten.": "Battery-electric vehicles require their own documented diagnostic profiles; no standard scan offered.",
+  "Fahrzeug sicher abgestellt, Motor aus, Zündung an; Endpunkt und Bitrate für dieses Fahrzeug dokumentiert.": "Vehicle safely parked, engine off, ignition on; endpoint and bitrate documented for this vehicle.",
+  "OBD-Gesundheitscheck starten": "Start OBD health check",
+  "Lesende Diagnose läuft …": "Read-only diagnostics in progress …",
+  "**Version 4.0** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 4.0** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
+DE.update({
+  "petrol": "Benzin",
+  "diesel": "Diesel",
+  "hybrid": "Hybrid",
+  "electric": "Elektro",
+  "other": "Sonstige",
+  "stored": "Gespeichert",
+  "pending": "Ausstehend",
+  "permanent": "Permanent"
+})
