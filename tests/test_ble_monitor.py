@@ -53,10 +53,10 @@ def test_stream_observer():
             async def _ok(self,cmd):
                 pass
             async def write_gatt_char(self,char,data,response):
-                if data==b"ATMA\\r":
-                    self.buffer.feed(None,b"123 00 04\\r")
+                if data==b"ATMA\r":
+                    self.buffer.feed(None,b"123 00 04\r")
                 elif data==b" ":
-                    self.buffer.feed(None,b"STOPPED\\r>")
+                    self.buffer.feed(None,b"STOPPED\r>")
         seen=[]
         def observe(frames,now):
             seen.extend(f.data for f in frames)
