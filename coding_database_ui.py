@@ -2,7 +2,7 @@
 import json
 import pandas as pd
 import streamlit as st
-from opel_decode import coding_database as c, customizer, multibrand, ipc_research as research
+from opel_decode import coding_database as c, customizer, multibrand, ipc_research as research, ipc_live_baseline as baseline
 from opel_decode.ui_language import t, option_formatter
 
 def read(f):
@@ -27,7 +27,7 @@ def render_coding_database():
             identity={"sha256":snapshot.get("sha256"),"fields":customizer.inventory(snapshot),"firmware_verified":False}
             st.json(identity)
             st.caption(t("Identifikation dokumentiert; kein passendes Firmware-Layout verifiziert."))
-    mode=st.radio(t("Werkzeug"),["Parameterdatenbank","XML-Explorer","XML-Vergleich","DID-Explorer","Forschungsreferenzen","DID-Originalsicherung","DID-Blockvergleich"],format_func=option_formatter(),key="coding_mode")
+    mode=st.radio(t("Werkzeug"),["Parameterdatenbank","XML-Explorer","XML-Vergleich","DID-Explorer","Forschungsreferenzen","DID-Originalsicherung","DID-Blockvergleich","DID-Live-Auslesung"],format_func=option_formatter(),key="coding_mode")
     if mode=="Parameterdatenbank":
         rows=c.catalog(profile)
         did=st.selectbox("DID",["All","00A1","00A3","00A5"],key="coding_did")
@@ -87,6 +87,34 @@ def render_coding_database():
             st.warning(t("Sicherung enthält private Originaldaten und ist nicht verschlüsselt."))
             st.json(r)
             save(r,"ipc_recorded_blocks")
+    elif mode=="DID-Live-Auslesung":
+        st.warning(t("Experimentelle Auslesung. Nur dokumentiertes ISO-TP-IPC-Netz; kein Schreibzugriff."))
+        if profile!="Insignia A UDD":
+            st.info(t("Nur für das Insignia-A-UDD-Rechercheprofil vorgesehen."))
+            return
+        alias=st.text_input(t("Privates Fahrzeugkürzel (keine FIN)"),max_chars=128,key="baseline_alias")
+        iface=st.text_input("SocketCAN",value="can0",key="baseline_iface")
+        tx=st.text_input(t("Dokumentierte physische IPC-Request-ID (Hex)"),key="baseline_tx")
+        rx=st.text_input(t("Dokumentierte IPC-Response-ID (Hex)"),key="baseline_rx")
+        ready=st.checkbox(t("Fahrzeug steht sicher, Motor aus, Zündung an; Interface, Bus, IDs und alle sechs DIDs sind unabhängig dokumentiert."),key="baseline_ready")
+        st.caption(t("Benötigt geeignetes Linux SocketCAN/ISO-TP-Interface. Nicht für Vgate iCar Pro BLE freigegeben."))
+        if st.button(t("Originalblöcke zweimal lesen"),disabled=not (ready and alias.strip() and iface and rx and tx),key="baseline_run"):
+            st.session_state.pop("live_ipc_baseline",None)
+            with customizer.open_transport(iface,rx,tx) as transport:
+                result=baseline.acquire(transport,alias,{"interface":iface,"rx":rx,"tx":tx})
+            st.session_state["live_ipc_baseline"]=result
+        result=st.session_state.get("live_ipc_baseline")
+        if result and result["alias"]==alias and result["endpoint"]=={"interface":iface,"rx":rx,"tx":tx}:
+            st.success(t("Zwei übereinstimmende Auslesungen. Firmware-Kompatibilität weiterhin ungeprüft."))
+            st.json(result)
+            save(result,"ipc_live_baseline")
+        a,b=st.columns(2)
+        fa=a.file_uploader(t("Original-Sicherung (JSON)"),type=["json"],key="baseline_before")
+        fb=b.file_uploader(t("Unabhängige Nachher-Sicherung (JSON)"),type=["json"],key="baseline_after")
+        if fa and fb:
+            diff=baseline.compare(multibrand.loads(read(fa)),multibrand.loads(read(fb)))
+            st.json(diff)
+            save(diff,"ipc_live_baseline_diff")
     elif mode=="DID-Blockvergleich":
         a,b=st.columns(2)
         fa=a.file_uploader(t("Original-Sicherung (JSON)"),type=["json"],key="did_before")
