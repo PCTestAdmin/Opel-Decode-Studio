@@ -508,3 +508,23 @@ EN.update({
   "Zuerst Tastenprofile aus dem Learner laden.": "Load button profiles from the Learner first.",
   "**Version 3.4** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.4** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
 })
+
+EN.update({
+  "Linux SocketCAN: nur mit geeignetem, bereits eingerichtetem und unabhängig geprüftem Listen-only-Interface. Kein automatischer Buswechsel.": "Linux SocketCAN: requires a suitable, configured, independently validated listen-only interface. No automatic bus switching.",
+  "CAN-Interface": "CAN interface",
+  "Interface prüfen": "Check interface",
+  "Bereitschaft für originales UDD": "Original UDD readiness",
+  "Echte UDD-Codierung und Menünavigation sind nicht verfügbar.": "Actual UDD coding and menu navigation are unavailable.",
+  "Am Fahrzeug zu prüfen": "Requires vehicle testing",
+  "Nur nach eigener Messung aussagekräftig.": "Meaningful only after independent measurement.",
+  "Passender Adapter und Bus": "Suitable adapter and bus",
+  "iCar Pro nicht für OPL Dashboard Options ausgewiesen.": "iCar Pro is not listed for OPL Dashboard Options.",
+  "UDD-Menü-Navigationsprotokoll": "UDD menu navigation protocol",
+  "Nicht verifiziert": "Unverified",
+  "Kein belegter fahrzeugspezifischer Weg.": "No documented vehicle-specific path.",
+  "Vollständiges ECU-Backup und Recovery": "Complete ECU backup and recovery",
+  "Safety Vault ist kein vollständiges Steuergerätebackup.": "Safety Vault is not a complete ECU backup.",
+  "Diese Übersicht ist eine Entwicklungs-Checkliste, keine Schreibfreigabe.": "This is a development checklist, not write authorization.",
+  "UDD-Bereitschaft": "UDD readiness",
+  "**Version 3.5** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 3.5** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
