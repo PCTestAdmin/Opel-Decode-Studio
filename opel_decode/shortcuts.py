@@ -152,6 +152,7 @@ def analyze(frames,rows,profiles,config,guard_mapping):
     if opened:
         record(selected[-1][0],selected[-1][1],"close","capture_ended")
     return {"schema":"opel-shortcut-replay-v1","config_sha256":config["sha256"],"events":events,
-            "reason_counts":count,"event_limit":bp.MAX_EVENTS,"virtual_menu_at_last_sample":final,
+            "reason_counts":count,"event_limit":bp.MAX_EVENTS,
+            "events_truncated":sum(1 for _ in events)>=bp.MAX_EVENTS,"virtual_menu_at_last_sample":final,
             "virtual_menu_after_capture":"closed","write_enabled":False,
             "note":"Offline interpretation only. Collision checks cover loaded buttons, not all original vehicle functions."}
