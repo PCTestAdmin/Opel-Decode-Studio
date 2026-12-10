@@ -5,7 +5,7 @@ import streamlit as st
 from opel_decode import personalization as p, multibrand as v
 from opel_decode.ui_language import t, option_formatter
 
-LIMIT=5*1024*1024
+LIMIT=16*1024*1024
 
 def raw(file,limit):
     if file.size>limit:
@@ -31,12 +31,14 @@ def new_backup():
     st.caption(t("Parameterliste ist ein eigenes Austauschformat, kein nativer Opel-Codierexport."))
     download([{"parameter":"SYNTHETIC_OPTION","original":"off","choices":["off","on"],"feature":None}],"synthetic_parameter_example.json","personal_template")
     if st.button(t("Originaldatei und Werte sichern"),disabled=not (profile and source and records and hardware.strip() and software.strip() and confirmed),key="personal_create"):
+        st.session_state.pop("personal_backup",None)
         original=raw(source,p.MAX_SOURCE)
         obs=p.make_observation(v.verify_profile(v.loads(raw(profile,v.MAX_FILE))),module,hardware,software,load_json(records),original)
         st.session_state["personal_backup"]=p.backup(obs,original)
     b=st.session_state.get("personal_backup")
     if b:
         st.caption(t("Zuletzt erstellte Sicherung"))
+        st.warning(t("Sicherung enthält private Originaldaten und ist nicht verschlüsselt."))
         obs,original=p.open_backup(b)
         st.write(obs["profile"]["model"],obs["module"],obs["hardware"],obs["software"])
         st.code(obs["source_sha256"],language=None)
