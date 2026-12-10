@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from opel_decode import live_buttons as l, button_profiles as p, ble_monitor, vgate_ble, canlog, cluster
 from opel_decode.ui_language import t, option_formatter
+import hashlib
 
 GUARDS={"light_off":"Lichtschalter AUS (1 = AUS)","ignition_on":"Zündung (1 = an)",
         "cruise_active":"Tempomat aktiv (1 = aktiv)","parking_brake":"Feststellbremse (1 = angezogen)",
@@ -43,7 +44,7 @@ def render_live(profiles):
             view.table(pd.DataFrame([{"button":k,"state":v} for k,v in engine.report()["states"].items()]))
         st.session_state["live_button_report"]=engine.report()
     report=st.session_state.get("live_button_report")
-    if report:
+    if report and report.get("profile_sha256")==[x["sha256"] for x in profiles]:
         st.caption(t("Letzte abgeschlossene Beobachtung; alle aktuellen Zustände sind unbekannt."))
         st.dataframe(pd.DataFrame(report["events"]),hide_index=True)
         st.download_button(t("JSON-Bericht speichern"),json.dumps(report,indent=2),"live_button_observation.json","application/json",key="live_button_download")
@@ -79,6 +80,8 @@ def render_gesture(profiles):
         return
     lookup={x["label"]:x for x in profiles}
     report=l.gesture_replay(frames,decoded["signals"],lookup[set_label],lookup[res_label],mapping)
+    report["log_sha256"]=hashlib.sha256(log.getvalue()).hexdigest()
+    report["dbc_sha256"]=hashlib.sha256(dbc.getvalue()).hexdigest()
     events=report["events"]
     position=st.slider(t("Ereignisposition"),0,len(events),len(events),key="bridge_position") if events else 0
     opened=bool(position and events[position-1]["event"]=="open")
