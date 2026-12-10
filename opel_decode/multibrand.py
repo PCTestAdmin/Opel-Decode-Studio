@@ -1,4 +1,4 @@
-"""Multi-brand vehicle profile and generic SAE J1979 CAN health report.
+"""Opel-only vehicle profile and generic SAE J1979 CAN health report.
 No manufacturer coding definitions or automatic ECU discovery.
 """
 import asyncio
@@ -6,7 +6,12 @@ import hashlib
 import json
 from . import diagnostics, vgate_ble, workshop
 
-BRANDS=("Opel","Vauxhall","Chevrolet","Buick","Cadillac","GMC","Ford","Volkswagen","Audi","SEAT","Skoda","BMW","MINI","Mercedes-Benz","Renault","Dacia","Peugeot","Citroen","DS","Fiat","Alfa Romeo","Jeep","Toyota","Lexus","Honda","Mazda","Nissan","Hyundai","Kia","Volvo","Subaru","Suzuki","Mitsubishi","Other")
+BRANDS=("Opel",)
+MODELS=("Insignia A","Insignia B","Astra F","Astra G","Astra H","Astra J","Astra K","Astra L",
+        "Corsa B","Corsa C","Corsa D","Corsa E","Corsa F","Vectra B","Vectra C","Signum",
+        "Zafira A","Zafira B","Zafira C","Zafira Life","Meriva A","Meriva B","Mokka A","Mokka B",
+        "Crossland","Grandland A","Grandland B","Frontera","Adam","Karl","Agila A","Agila B",
+        "Antara","Cascada","Combo","Vivaro","Movano","Ampera","Ampera-e","Sonstiger Opel")
 SCHEMA="vehicle-profile-v1"
 REPORT_SCHEMA="generic-obd-health-v1"
 MAX_FILE=1024*1024
@@ -29,6 +34,8 @@ def verify_profile(data):
         raise ValueError("Vehicle profile integrity mismatch")
     if data["brand"] not in BRANDS or data["powertrain"] not in ("petrol","diesel","hybrid","electric","other"):
         raise ValueError("Unknown brand or powertrain")
+    if data["model"] not in MODELS:
+        raise ValueError("Select an Opel model from the catalogue")
     for field in ("model","alias"):
         v=data[field]
         if not isinstance(v,str) or not 1<=len(v.strip())<=64 or len(v)>64 or any(ord(x)<32 for x in v):
@@ -74,6 +81,8 @@ def report(profile,records):
     profile=verify_profile(profile)
     if not isinstance(records,dict) or set(records)-{"0100","0120","0140","0101","03","07","0A"}:
         raise ValueError("Unsupported report service")
+    if any(not isinstance(v,str) or not 1<=len(v)<=8192 for v in records.values()):
+        raise ValueError("Invalid response payload")
     supported=set()
     queried=[]
     issues=[]
@@ -138,8 +147,7 @@ async def scan(session,profile):
             return None
         # A negative or unrelated response never becomes a positive record.
         if data[:1]==b"\x7f":
-            issues.append("Negative response: "+cmd)
-            return None
+            raise ValueError("Negative response; scan stopped: "+cmd)
         return data
     try:
         for base in workshop.BLOCKS:
