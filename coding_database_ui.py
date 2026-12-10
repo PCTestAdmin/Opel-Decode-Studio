@@ -2,7 +2,7 @@
 import json
 import pandas as pd
 import streamlit as st
-from opel_decode import coding_database as c
+from opel_decode import coding_database as c, customizer, multibrand
 from opel_decode.ui_language import t, option_formatter
 
 def read(f):
@@ -19,6 +19,14 @@ def render_coding_database():
     profile=st.selectbox(t("Tacho-Rechercheprofil"),c.PROFILES,key="coding_profile")
     if profile=="Insignia A UDD":
         st.warning(t("Für UDD 4,2 Zoll ist keiner dieser Parameter am konkreten Softwarestand verifiziert."))
+    identity=None
+    if profile=="Insignia A UDD":
+        f=st.file_uploader(t("IPC-Identifikation (optional)"),type=["json"],key="coding_identity")
+        if f:
+            snapshot=multibrand.loads(read(f))
+            identity={"sha256":snapshot.get("sha256"),"fields":customizer.inventory(snapshot),"firmware_verified":False}
+            st.json(identity)
+            st.caption(t("Identifikation dokumentiert; kein passendes Firmware-Layout verifiziert."))
     mode=st.radio(t("Werkzeug"),["Parameterdatenbank","XML-Explorer","XML-Vergleich","DID-Explorer"],format_func=option_formatter(),key="coding_mode")
     if mode=="Parameterdatenbank":
         rows=c.catalog(profile)
@@ -39,6 +47,7 @@ def render_coding_database():
             report=c.inspect_xml(read(f),profile)
             st.code(report["source_sha256"],language=None)
             st.dataframe(pd.DataFrame(report["matches"]),hide_index=True)
+            report["identity_evidence"]=identity
             save(report,"ipc_research_xml")
     elif mode=="XML-Vergleich":
         a,b=st.columns(2)
@@ -48,6 +57,7 @@ def render_coding_database():
             report=c.compare(read(fa),read(fb),profile)
             st.dataframe(pd.DataFrame(report["rows"]),hide_index=True)
             st.caption(t("Originalwerte sind Dateireferenzen, keine geprüften Rückschreibwerte."))
+            report["identity_evidence"]=identity
             save(report,"ipc_research_diff")
     else:
         st.caption(t("Bereits aufgezeichnete vollständige 62-DID-Antwort untersuchen. Ohne Layout werden keine einzelnen Felder dekodiert."))
@@ -56,4 +66,5 @@ def render_coding_database():
             report=c.inspect_response(payload,profile)
             st.json({k:v for k,v in report.items() if k!="name_hints"})
             st.dataframe(pd.DataFrame(report["name_hints"]),hide_index=True)
+            report["identity_evidence"]=identity
             save(report,"ipc_did_evidence")
