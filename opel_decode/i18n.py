@@ -613,3 +613,5 @@ DE.update({
   "provider_lists_hmi_2_5_IO5_IO6": "Anbieter nennt HMI 2.5 IO5/IO6",
   "research_only": "Nur Entwicklungsziel"
 })
+
+EN["Sicherung enthält private Originaldaten und ist nicht verschlüsselt."]="Backup contains private original data and is not encrypted."
