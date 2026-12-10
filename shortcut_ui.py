@@ -81,6 +81,8 @@ def render_shortcuts():
     report=s.analyze(frames,decoded["signals"],profiles,cfg,mapping)
     report.update({"log_sha256":hashlib.sha256(rawlog).hexdigest(),"dbc_sha256":hashlib.sha256(rawdbc).hexdigest(),"guard_mapping":mapping})
     events=report["events"]
+    if report["events_truncated"]:
+        st.warning(t("Ereignisliste begrenzt; Vorschau zeigt nur gespeicherte Ereignisse."))
     pos=st.slider(t("Ereignisposition"),0,len(events),len(events),key="shortcut_pos_"+bp.digest(report)) if events else 0
     st.subheader(t("Virtuelles Zusatzmenü"))
     if pos and events[pos-1]["event"]=="open":
