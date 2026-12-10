@@ -164,3 +164,16 @@ def test_research_reference_navigation():
     assert not app.exception and not app.error
     app.radio(key="coding_mode").set_value("DID-Originalsicherung").run()
     assert not app.exception and not app.error
+
+
+def test_shortcut_studio_navigation():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
+    app.sidebar.radio(key="workspace_id").set_value("Custom Shortcut Studio").run()
+    assert not app.exception and not app.error
+    assert any(h.value=="Custom Shortcut Studio" for h in app.header)
+    app.sidebar.selectbox(key="ui_language").set_value("en").run()
+    assert not app.exception and not app.error
+    app.radio(key="shortcut_mode").set_value("Live-Tastenbeobachtung").run()
+    assert not app.exception and not app.error
