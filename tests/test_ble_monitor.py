@@ -39,3 +39,27 @@ def test_capture_and_allowlist():
             await m.capture_session(r,500,.01)
         assert b"ATMA\r" not in r.commands
     asyncio.run(go())
+
+
+def test_stream_observer():
+    async def go():
+        class Fake:
+            buffer=None
+            failed=False
+            is_connected=True
+            write=SimpleNamespace(properties=["write"])
+            def __init__(self):
+                self.client=self
+            async def _ok(self,cmd):
+                pass
+            async def write_gatt_char(self,char,data,response):
+                if data==b"ATMA\\r":
+                    self.buffer.feed(None,b"123 00 04\\r")
+                elif data==b" ":
+                    self.buffer.feed(None,b"STOPPED\\r>")
+        seen=[]
+        def observe(frames,now):
+            seen.extend(f.data for f in frames)
+        result=await m.capture_session(Fake(),500,.01,observe)
+        assert result=="ble 123#0004" and seen==[bytes.fromhex("0004")]
+    asyncio.run(go())
