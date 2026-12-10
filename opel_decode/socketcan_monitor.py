@@ -59,9 +59,9 @@ def monitor(interface,profiles,seconds=60,observer=None):
     if type(seconds) is not int or not 1<=seconds<=MAX_SECONDS:
         raise ValueError("Observation window must be 1–300 seconds")
     info=inspect(interface)
+    engine=live_buttons.LiveButtons(profiles)
     if any(p["candidate"]["channel"].rsplit(":",1)[0]!=interface for p in profiles):
         raise ValueError("Profile interface does not match; use evidence from this interface")
-    engine=live_buttons.LiveButtons(profiles)
     start=time.monotonic()
     next_check=start+1
     next_view=start
