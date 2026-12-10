@@ -60,3 +60,8 @@ opel_vehicle_profile.json
 opel_obd_health.json
 opel_obd_comparison.json
 opel_signal_inventory.json
+
+opel_module_backup.json
+original_module_export.bin
+opel_personalization_work_order.json
+opel_personalization_comparison.json
