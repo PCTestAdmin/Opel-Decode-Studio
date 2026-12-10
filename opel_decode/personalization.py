@@ -162,6 +162,8 @@ def compare(before_backup,after_backup,desired):
         raise ValueError("Vehicle or module identity mismatch")
     if datetime.fromisoformat(b["captured_utc"])<=datetime.fromisoformat(a["captured_utc"]):
         raise ValueError("After observation must be newer")
+    if a["source_sha256"]==b["source_sha256"] and a["records"]!=b["records"]:
+        raise ValueError("Same original export cannot substantiate changed parameters")
     order=plan(before_backup,desired)
     x={r["parameter"]:r for r in a["records"]}
     y={r["parameter"]:r for r in b["records"]}
