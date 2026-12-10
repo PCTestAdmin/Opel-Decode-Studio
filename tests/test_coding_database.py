@@ -35,3 +35,10 @@ def test_did_response():
     r=c.inspect_response("62 00 A3 01 02","Insignia A UDD")
     assert r["data_bytes"]==2 and r["decoded_fields"] is None and r["name_hints"]
     with pytest.raises(ValueError):c.inspect_response("7F 22 31","Insignia A UDD")
+
+
+def test_did_container_and_invalid_context():
+    good=f'<DID id="00A3"><Parameter name="{P}" value="01"/></DID>'.encode()
+    bad=f'<DID id="wrong"><Parameter name="{P}" value="01"/></DID>'.encode()
+    assert c.inspect_xml(good,"Insignia A UDD")["matches"][0]["did_status"]=="matches_source"
+    assert c.inspect_xml(bad,"Insignia A UDD")["matches"][0]["did_status"]=="conflict"
