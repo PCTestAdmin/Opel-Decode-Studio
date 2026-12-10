@@ -644,3 +644,5 @@ DE.update({
   "reported_unsuccessful": "Versuch erfolglos",
   "reported_xml_definition": "XML-Definition berichtet"
 })
+
+EN["Identifikation dokumentiert; kein passendes Firmware-Layout verifiziert."]="Identification documented; no matching firmware layout verified."
