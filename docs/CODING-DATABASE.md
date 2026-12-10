@@ -1,11 +1,11 @@
-# Opel Coding Database (4.2)
+# Opel Coding Database (4.3)
 
-A read-only source-linked research catalogue with twelve named IPC parameters and three reported data identifiers (00A1, 00A3, 00A5).
+A read-only source-linked research catalogue with eighteen named IPC parameters and three reported data identifiers (00A1, 00A3, 00A5).
 
 ## Provenance and applicability
 
-- [Insignia B forum, GMPROG report, 2 December 2022](https://www.insignia-b-forum.de/forum/thread/2228-tacho-informationen-mit-gmprog-freischalten/): author reports a 2019 Insignia B with P16 IPC V3. Eight listed functions were reportedly activated; the design variant attempt did not produce the desired logo. These are owner reports, not verified factory definitions.
-- [Eight-inch Insignia A XML report](https://www.scribd.com/document/1029129797/Manually-Activate-Some-of-the-Menus-and-Pocket-Gauges): three named gauge definitions, reported on an eight-inch unit, organized under the UHS research profile. The exact firmware/part number is unspecified. Applicability to the 4.2-inch UDD is unknown.
+- [Insignia B forum, GMPROG report, 2 December 2022](https://www.insignia-b-forum.de/forum/thread/2228-tacho-informationen-mit-gmprog-freischalten/): author reports a 2019 Insignia B with P16 IPC V3. Eight listed functions were reportedly activated; the maintenance menu was not tested, and the G-force default behavior is reported separately; the design variant attempt did not produce the desired logo. These are owner reports, not verified factory definitions.
+- [Eight-inch Insignia A XML report](https://www.scribd.com/document/1029129797/Manually-Activate-Some-of-the-Menus-and-Pocket-Gauges): four named display definitions, reported on an eight-inch unit, organized under the UHS research profile. The exact firmware/part number is unspecified. Applicability to the 4.2-inch UDD is unknown.
 
 No parameter has been verified against the target vehicle or a complete firmware-specific layout. No byte offsets, write values, security-access keys or executable coding payloads are generated. Source references are not endorsements of external programming instructions.
 
@@ -18,3 +18,16 @@ No parameter has been verified against the target vehicle or a complete firmware
 5. DID Explorer inspects an already recorded complete positive response (62 + DID + data). It identifies the block, displays opaque data and its SHA-256, and lists source hints without decoding unknown offsets. No live requests are issued.
 
 Limits: XML up to 2 MiB, 30,000 nodes, 3,000 matches; DTD/entity declarations rejected. Exported JSON contains private evidence; save locally. The previous IPC Safety Vault and Personalization Studio remain available independently. Actual vehicle coding and automatic recovery remain unimplemented.
+
+
+## Deep Research additions (4.3)
+
+Six newly indexed names: P_MAINTENANCE_DUE_MENU_PRESENT, P_NG_GFORCE_MENU_DEFAULT, P_AFE_STATISTICS_MENU_PRESENT, P_COMPASS_DISPLAY_MENU_PRESENT, P_HUD_ROADSIGN_PAGE_ENABLE, P_DIC_SPEED_CURVE_MENU_ENABLED. The three UHS research entries from the [UHS project discussion](https://www.cameraloops.ru/forums/topic/3426-a-basic-ipc-project-ive-been-toying-with/) have an unspecified vehicle model, not an asserted Insignia A match. GMPROG entry numbers are list identifiers, not byte offsets. Hardware/software/calibration identifiers remain unknown.
+
+The Research references tab includes the [MY16+ UDD XML family listing](https://www.cameraloops.ru/files/category/14-ipc-files/) for 39094184.xml / setup 10009872, the [IPC variant guide](https://www.fwlabs.co.uk/docs/guides/identifying-modules), links to BCM/HMI research, historical Astra H/Corsa D CAN projects, and the OPL Monitor adapter restriction. The XML itself is not bundled or validated against the target. Reported logo variants are retained as separate observations by profile, never as defaults for Insignia A UDD.
+
+The Astra J 2014 reference comparison analyzes the published ECO and Performance XML defaults from [this discussion](https://www.cameraloops.ru/forums/topic/2685-astra-j-2014-ipc-calibration-needed/) only under the Astra J research profile. These are not real readbacks and cannot be loaded as recorded-block backups through the reference feature.
+
+DID original backup accepts one to three complete recorded positive UDS responses for 00A1/00A3/00A5, with a private alias and user-supplied hardware/software labels. Each block retains exact hex data, length and SHA-256; the snapshot includes its own timestamp and hash. DID block comparison checks matching labels/profile, later snapshot time, and integrity. Missing blocks and differing lengths are flagged; equal-length blocks are compared byte by byte. No bit meaning is inferred. The labels and timestamps are not independent proof of ECU identity or acquisition time. The snapshot is unencrypted, not a complete restorable ECU backup, and has no write or automatic recovery path.
+
+XML now also recognizes ModificationItem IDREF and explicitly named parameter defaults and bit lengths as definition evidence, not current values. This is still a limited importer, not a full native SPS2 schema implementation.
