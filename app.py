@@ -21,13 +21,14 @@ from live_buttons_ui import render_live_buttons
 from opel_center_ui import render_opel_center
 from personalization_ui import render_personalization
 from coding_database_ui import render_coding_database
+from shortcut_ui import render_shortcuts
 
-st.set_page_config(page_title="Opel Decode Studio 4.3", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 4.3")
+st.set_page_config(page_title="Opel Decode Studio 4.4", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 4.4")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
 st.sidebar.header(t("Analyse-Module"))
-page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Opel Vehicle Center","Opel Personalization Studio","Opel Coding Database","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","IPC Evidence Lab","IPC Gesture Lab","Steering Button Learner","Steering Button Replay","Live Steering & Virtual IPC","CAN Flight Recorder","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
+page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Opel Vehicle Center","Opel Personalization Studio","Opel Coding Database","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","IPC Evidence Lab","IPC Gesture Lab","Custom Shortcut Studio","Steering Button Learner","Steering Button Replay","Live Steering & Virtual IPC","CAN Flight Recorder","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
 st.sidebar.info(t("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten."))
 ROOT=Path(__file__).parent
 
@@ -129,6 +130,8 @@ try:
         render_personalization()
     elif page=="Opel Vehicle Center":
         render_opel_center()
+    elif page=="Custom Shortcut Studio":
+        render_shortcuts()
     elif page=="Live Steering & Virtual IPC":
         render_live_buttons()
     elif page=="Steering Button Replay":
@@ -190,7 +193,7 @@ try:
             st.info(t("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses."))
     else:
         st.header(t("Über Opel Decode Studio"))
-        st.markdown(t("**Version 4.3** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
+        st.markdown(t("**Version 4.4** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
         st.warning(t("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar."))
 except Exception as exc:
     st.error(str(exc))
