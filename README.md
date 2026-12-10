@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 4.3.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 4.4.0 | Python 3.10+ | Deutsch / English | Local-first
 
 An Opel-only workbench for authorized diagnostics across model generations, with a dedicated Insignia A UDD workflow.
 
@@ -21,6 +21,7 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 - **BLE Workshop Pro** - Vgate iCar Pro discovery and signal recording.
 - **IPC Safety Vault** - before/after evidence, original values and revision history.
 - **IPC Evidence Lab** - named XML comparisons and AES-256-GCM encrypted archives.
+- **Custom Shortcut Studio** - configurable learned button chords, hold durations, collision checks and virtual replay.
 - **IPC Gesture Lab** - offline SET/RES shortcut recognition from documented recordings.
 - **Steering Button Learner** - repeated press/release correlation, control recordings, offline replay and experimental live observation.
 - **Live Steering & Virtual IPC** - experimental BLE and bounded Linux listen-only observation, virtual SET/RES replay and UDD readiness.
@@ -42,6 +43,7 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 - [Safety Vault and OPC customization](docs/IPC-SAFETY.md)
 - [Vgate BLE and Insignia UDD](docs/BLE-AND-UDD.md)
 - [Evidence Lab and encrypted archives](docs/EVIDENCE-LAB.md)
+- [Custom Shortcut Studio](docs/SHORTCUT-STUDIO.md)
 - [Gesture Lab and signal requirements](docs/GESTURE-LAB.md)
 - [Steering Button Learner](docs/BUTTON-LEARNER.md)
 - [CAN Flight Recorder](docs/FLIGHT-RECORDER.md)
