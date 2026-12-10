@@ -146,7 +146,7 @@ def test_coding_database_navigation():
     app.sidebar.radio(key="workspace_id").set_value("Opel Coding Database").run()
     assert not app.exception and not app.error
     assert any(h.value=="Opel Coding Database" for h in app.header)
-    assert any(x.value=="12" for x in app.metric)
+    assert any(x.value=="18" for x in app.metric)
     app.sidebar.selectbox(key="ui_language").set_value("en").run()
     assert not app.exception and not app.error
     app.radio(key="coding_mode").set_value("DID-Explorer").run()
