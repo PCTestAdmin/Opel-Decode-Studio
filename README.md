@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 3.4.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 3.5.0 | Python 3.10+ | Deutsch / English | Local-first
 
 A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedicated Insignia A UDD workflow.
 
@@ -20,7 +20,7 @@ A modular workbench for Opel enthusiasts and authorized diagnostics, with a dedi
 - **IPC Evidence Lab** - named XML comparisons and AES-256-GCM encrypted archives.
 - **IPC Gesture Lab** - offline SET/RES shortcut recognition from documented recordings.
 - **Steering Button Learner** - repeated press/release correlation, control recordings, offline replay and experimental live observation.
-- **Live Steering & Virtual IPC** - live button observation and timestamped virtual SET/RES menu replay.
+- **Live Steering & Virtual IPC** - experimental BLE and bounded Linux listen-only observation, virtual SET/RES replay and UDD readiness.
 - **CAN Flight Recorder** - timing profiles, session comparisons and signal events.
 
 ## Quick start
