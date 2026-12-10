@@ -670,3 +670,19 @@ EN.update({
   "reported_behavior": "Reported behavior"
 })
 DE.update({"reported_untested":"Berichtet, ungetestet","reported_behavior":"Verhalten berichtet"})
+
+EN.update({
+  "Eigene Tastenkombinationen für das virtuelle IPC-Menü; keine Fahrzeugsteuerung.": "Custom shortcuts for the virtual IPC menu; no vehicle control.",
+  "Tastenkombination konfigurieren": "Configure shortcut",
+  "Live-Tastenbeobachtung": "Live button observation",
+  "Angelernte Tastenprofile (JSON)": "Learned button profiles (JSON)",
+  "Tastenkombination laden (JSON)": "Load shortcut (JSON)",
+  "Menü öffnen": "Open menu",
+  "Menü schließen": "Close menu",
+  "Haltedauer Öffnen (s)": "Open hold duration (s)",
+  "Haltedauer Schließen (s)": "Close hold duration (s)",
+  "Tastenkombinationen formal eindeutig. Fahrzeugfunktionen sind noch nicht verifiziert.": "Shortcuts are structurally distinct. Vehicle functions have not been verified.",
+  "Alle geladenen Tasten müssen beobachtet werden. Zusätzliche Tasten können die Kombination blockieren.": "All loaded buttons must be observed. Extra buttons can block the shortcut.",
+  "Nur Wiedergabe. Live-Beobachtung zeigt Tasten, führt aber keine Tastenkombinationen aus.": "Replay only. Live observation shows buttons but does not execute shortcuts.",
+  "Ereignisliste begrenzt; Vorschau zeigt nur gespeicherte Ereignisse.": "Event list capped; preview shows stored events only."
+})
