@@ -77,3 +77,6 @@ ipc_recorded_block_diff.json
 
 opel_shortcut_profile.json
 opel_shortcut_replay.json
+
+ipc_live_baseline.json
+ipc_live_baseline_diff.json
