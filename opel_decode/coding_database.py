@@ -76,11 +76,14 @@ def inspect_xml(data,profile):
                 direct.setdefault(local(child.tag).lower(),[]).append(child.text.strip())
         def values(keys):
             return [x for k in keys for x in attrs.get(k,[])+direct.get(k,[])]
-        ds=[did_value(x) for x in values(("did","dataidentifier","didname"))]
-        if tag.lower().startswith("did"):
-            ds.append(did_value(tag))
+        candidates=values(("did","dataidentifier","didname"))
+        if tag.lower() in ("did","dataidentifier"):
+            candidates+=values(("id","name","identifier"))
+        elif tag.lower().startswith("did"):
+            candidates.append(tag)
+        ds=[did_value(x) or "INVALID" for x in candidates]
         context=tuple(sorted(set(inherited)|{x for x in ds if x}))
-        definition=definition or tag.lower() in ("confdata","configdata","servicesection","interpretation","default","defaultvalue")
+        definition=definition or tag.lower() in ("confdata","configdata","servicesection","interpretation","default","defaultvalue","definition","parameterdefinition")
         names=values(("name","id","parameter","parametername"))
         if tag in NAMES:
             names.append(tag)
