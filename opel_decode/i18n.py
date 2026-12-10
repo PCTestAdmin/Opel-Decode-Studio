@@ -615,3 +615,32 @@ DE.update({
 })
 
 EN["Sicherung enthält private Originaldaten und ist nicht verschlüsselt."]="Backup contains private original data and is not encrypted."
+
+EN.update({
+  "Öffentliche Recherchehinweise, keine verifizierten Codierdefinitionen. Kein Fahrzeug-Schreibzugriff.": "Public research hints, not verified coding definitions. No vehicle write access.",
+  "Tacho-Rechercheprofil": "Cluster research profile",
+  "Für UDD 4,2 Zoll ist keiner dieser Parameter am konkreten Softwarestand verifiziert.": "None of these parameters has been verified for the specific 4.2-inch UDD firmware.",
+  "Parameterdatenbank": "Parameter database",
+  "XML-Explorer": "XML explorer",
+  "XML-Vergleich": "XML comparison",
+  "DID-Explorer": "DID explorer",
+  "Parameter suchen": "Search parameters",
+  "Nur Hinweise aus gewähltem Profil": "Only hints from selected profile",
+  "Rechercheeinträge": "Research entries",
+  "Nur explizite Feldwerte; verschachtelte Konfigurationsvorgaben und Interpretationen sind keine Auslesewerte.": "Explicit field values only; nested configuration definitions and interpretations are not readback values.",
+  "Originalwerte sind Dateireferenzen, keine geprüften Rückschreibwerte.": "Original values are file references, not verified write-back values.",
+  "Bereits aufgezeichnete vollständige 62-DID-Antwort untersuchen. Ohne Layout werden keine einzelnen Felder dekodiert.": "Inspect a previously recorded complete 62 DID response. Individual fields cannot be decoded without a layout.",
+  "Performance-Anwendung": "Performance application",
+  "Performance-Seite": "Performance page",
+  "ECO-Verbrauch": "ECO consumption",
+  "Designvariante": "Design variant",
+  "reported_activation": "Reported activation",
+  "reported_unsuccessful": "Reported unsuccessful",
+  "reported_xml_definition": "Reported XML definition",
+  "**Version 4.2** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar.": "**Version 4.2** · Python analysis engine, CLI and Streamlit workbench. The legacy HTML edition remains available separately."
+})
+DE.update({
+  "reported_activation": "Aktivierung berichtet",
+  "reported_unsuccessful": "Versuch erfolglos",
+  "reported_xml_definition": "XML-Definition berichtet"
+})
