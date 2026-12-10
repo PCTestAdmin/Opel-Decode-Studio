@@ -55,3 +55,8 @@ live_button_observation.json
 profile_gesture_replay.json
 
 socketcan_button_observation.json
+
+opel_vehicle_profile.json
+opel_obd_health.json
+opel_obd_comparison.json
+opel_signal_inventory.json
