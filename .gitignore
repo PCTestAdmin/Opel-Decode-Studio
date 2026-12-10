@@ -70,3 +70,7 @@ ipc_parameter_research.json
 ipc_research_xml.json
 ipc_research_diff.json
 ipc_did_evidence.json
+
+ipc_research_sources.json
+ipc_recorded_blocks.json
+ipc_recorded_block_diff.json
