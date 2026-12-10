@@ -686,3 +686,13 @@ EN.update({
   "Nur Wiedergabe. Live-Beobachtung zeigt Tasten, führt aber keine Tastenkombinationen aus.": "Replay only. Live observation shows buttons but does not execute shortcuts.",
   "Ereignisliste begrenzt; Vorschau zeigt nur gespeicherte Ereignisse.": "Event list capped; preview shows stored events only."
 })
+
+EN.update({
+  "DID-Live-Auslesung": "Live DID read",
+  "Experimentelle Auslesung. Nur dokumentiertes ISO-TP-IPC-Netz; kein Schreibzugriff.": "Experimental read. Documented ISO-TP IPC network only; no writing.",
+  "Nur für das Insignia-A-UDD-Rechercheprofil vorgesehen.": "Intended only for the Insignia A UDD research profile.",
+  "Fahrzeug steht sicher, Motor aus, Zündung an; Interface, Bus, IDs und alle sechs DIDs sind unabhängig dokumentiert.": "Vehicle safely parked, engine off, ignition on; interface, bus, IDs and all six DIDs are independently documented.",
+  "Benötigt geeignetes Linux SocketCAN/ISO-TP-Interface. Nicht für Vgate iCar Pro BLE freigegeben.": "Requires a suitable Linux SocketCAN/ISO-TP interface. Not approved for Vgate iCar Pro BLE.",
+  "Originalblöcke zweimal lesen": "Read original blocks twice",
+  "Zwei übereinstimmende Auslesungen. Firmware-Kompatibilität weiterhin ungeprüft.": "Two matching reads. Firmware compatibility remains unverified."
+})
