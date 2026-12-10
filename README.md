@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 4.0.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 4.1.0 | Python 3.10+ | Deutsch / English | Local-first
 
 An Opel-only workbench for authorized diagnostics across model generations, with a dedicated Insignia A UDD workflow.
 
@@ -13,6 +13,7 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 ## Explore the workbench
 
 - **Opel Vehicle Center** - model profiles, emissions readiness, DTC comparison and DBC inventories.
+- **Opel Personalization Studio** - Basic/Expert planning, module evidence backups and original/desired/after comparison.
 - **CAN & Diagnostics** - CAN/DBC, OBD-II, UDS and ISO-TP decoding.
 - **Instrument Cluster Lab** - recorded dashboard signals and binary analysis.
 - **OPC & UDD Menu Studio** - inspect and plan hidden menu options.
@@ -33,6 +34,7 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 
 ## Documentation
 
+- [Personalization Studio](docs/PERSONALIZATION.md)
 - [Opel Vehicle Center](docs/OPEL-VEHICLE-CENTER.md)
 - [Installation and user guide](docs/USER-GUIDE.md)
 - [Safety Vault and OPC customization](docs/IPC-SAFETY.md)
