@@ -2,8 +2,8 @@ import asyncio
 import pytest
 from opel_decode import multibrand as m
 
-def profile(brand="Ford",alias="demo"):
-    return m.make_profile(brand,"Example",2019,"diesel",alias)
+def profile(model="Insignia A",alias="demo"):
+    return m.make_profile("Opel",model,2017,"diesel",alias)
 
 def test_profile():
     p=profile()
@@ -24,7 +24,7 @@ def test_reports_and_diff():
     assert a["codes"]["stored"]==["P0133"] and a["codes"]["pending"] is None
     assert m.compare(a,b)["code_changes"]["stored"]["removed"]==["P0133"]
     assert m.compare(a,b)["code_changes"]["pending"] is None
-    with pytest.raises(ValueError):m.compare(a,m.report(profile("BMW"),{}))
+    with pytest.raises(ValueError):m.compare(a,m.report(profile("Astra K"),{}))
     with pytest.raises(ValueError):m.report(p,{"0120":"412000000000"})
     with pytest.raises(ValueError):m.report(p,{"03":"4700"})
 
@@ -42,3 +42,13 @@ def test_read_only_scan():
     assert r["readiness"]["mil_on"] is False
     assert r["codes"]=={"stored":[],"pending":None,"permanent":[]}
     assert [x for x in f.commands if not x.startswith("AT")]==["0100","0101","03","07","0A"]
+
+
+def test_opel_only():
+    assert m.BRANDS==("Opel",)
+    with pytest.raises(ValueError):
+        m.make_profile("Ford","Insignia A",2017,"diesel","demo")
+    with pytest.raises(ValueError):
+        m.make_profile("Opel","Golf",2017,"diesel","demo")
+    for model in m.MODELS:
+        assert profile(model)["model"]==model
