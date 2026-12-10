@@ -74,3 +74,6 @@ ipc_did_evidence.json
 ipc_research_sources.json
 ipc_recorded_blocks.json
 ipc_recorded_block_diff.json
+
+opel_shortcut_profile.json
+opel_shortcut_replay.json
