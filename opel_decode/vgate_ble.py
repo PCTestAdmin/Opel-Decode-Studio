@@ -170,14 +170,17 @@ class ElmSession:
             await asyncio.sleep(.1)
         return out
 
-async def run(address, ipc=None, recording=None):
+async def run(address, ipc=None, recording=None, health_profile=None):
     """One bounded, explicitly initiated BLE session; always disconnect."""
     if not isinstance(address,str) or not 1<=len(address)<=64:
         raise ValueError("Select an adapter from the scan")
-    if ipc is not None and recording is not None:
+    if sum(x is not None for x in (ipc,recording,health_profile))>1:
         raise ValueError("Choose only one acquisition mode")
     if ipc is not None:
         validate_ipc(*ipc)
+    if health_profile is not None:
+        from . import multibrand
+        multibrand.verify_profile(health_profile)
     from bleak import BleakClient, BleakScanner
     dev=await BleakScanner.find_device_by_address(address,timeout=10)
     if dev is None:
@@ -194,6 +197,8 @@ async def run(address, ipc=None, recording=None):
             if recording is not None:
                 from .workshop import collect
                 report["recording"]=await collect(session,*recording)
+            if health_profile is not None:
+                report["health"]=await multibrand.scan(session,health_profile)
             return report
         finally:
             if client.is_connected:
