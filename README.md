@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 4.7.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 5.0.0 · Experience Edition | Python 3.10+ | Deutsch / English | Local-first
 
 An Opel-only workbench for authorized diagnostics across model generations, with a dedicated Insignia A UDD workflow.
 
@@ -11,6 +11,8 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 ---
 
 ## Explore the workbench
+
+- **Opel Experience Studio** - session garage, 16-track light timeline, reusable vehicle modes, BCM research and project compatibility checks.
 
 - **Opel Vehicle Center** - model profiles, emissions readiness, DTC comparison and DBC inventories.
 - **Opel Personalization Studio** - Basic/Expert planning, module evidence backups, original/desired/after comparison and a screen-only individual lamp sequence editor.
@@ -41,6 +43,7 @@ Import `OpelIPC` from `opel_decode.api`, or use the `opel-decode` command-line t
 
 ## Documentation
 
+- [Experience Edition](docs/EXPERIENCE.md)
 - [Light sequence editor](docs/LIGHT-SEQUENCES.md)
 - [Python SDK and CLI](docs/SDK.md)
 - [Coding Database](docs/CODING-DATABASE.md)
