@@ -60,7 +60,7 @@ def choose(obs,mode,prefix):
 
 def render_personalization():
     st.header("Opel Personalization Studio")
-    st.error(t("Offline-Planung. Keine ECU-Codierung oder automatische Wiederherstellung."))
+    st.warning(t("Offline-Planung. Keine ECU-Codierung oder automatische Wiederherstellung."))
     mode=st.radio(t("Werkzeug"),["Funktionskatalog","Original sichern","Basic","Expert","Nachher vergleichen","Lichtsequenz-Editor"],format_func=option_formatter(),key="personal_mode")
     if mode=="Lichtsequenz-Editor":
         render_light_sequences()
