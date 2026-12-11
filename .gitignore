@@ -80,3 +80,6 @@ opel_shortcut_replay.json
 
 ipc_live_baseline.json
 ipc_live_baseline_diff.json
+
+ipc_definition_inventory.json
+ipc_compatibility_evidence.json
