@@ -10,7 +10,7 @@ def test_public_offline_api():
     identity = ipc.import_identity("62 F188 53\n62 F189 31\n62 F191 48")
     assert ipc.fingerprint(identity)["identity"]["F188"] == "53"
     raw = b'<ipc-definition schema="1" profile="Insignia A UDD" f188="53" f189="31" f191="48"><parameter name="P_TEST" did="00A3" default="0"><rule all="UDD" value="1"/></parameter></ipc-definition>'
-    result = ipc.assess(raw, identity=identity, rpos=b"UDD", rpo_complete=True)
+    result = ipc.assess(raw, identity=identity, rpos=b"UDD", rpos_complete=True)
     assert result["status"] == "declared_identity_match_only"
     assert result["write_enabled"] is False
     assert result["preview"]["rows"][0]["computed_reference"] == "1"
@@ -55,4 +55,4 @@ def test_recorded_identity_is_revalidated():
     with pytest.raises(ValueError):
         ipc.fingerprint(identity)
     with pytest.raises(ValueError):
-        ipc.assess(b"<root/>", rpo_complete=True)
+        ipc.assess(b"<root/>", rpos_complete=True)
