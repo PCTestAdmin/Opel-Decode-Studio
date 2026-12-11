@@ -2,7 +2,7 @@
 import json
 import pandas as pd
 import streamlit as st
-from opel_decode import coding_database as c, customizer, multibrand, ipc_research as research, ipc_live_baseline as baseline
+from opel_decode import coding_database as c, customizer, multibrand, ipc_research as research, ipc_live_baseline as baseline, ipc_config, transport_uds
 from opel_decode.ui_language import t, option_formatter
 
 def read(f):
@@ -27,7 +27,7 @@ def render_coding_database():
             identity={"sha256":snapshot.get("sha256"),"fields":customizer.inventory(snapshot),"firmware_verified":False}
             st.json(identity)
             st.caption(t("Identifikation dokumentiert; kein passendes Firmware-Layout verifiziert."))
-    mode=st.radio(t("Werkzeug"),["Parameterdatenbank","XML-Explorer","XML-Vergleich","DID-Explorer","Forschungsreferenzen","DID-Originalsicherung","DID-Blockvergleich","DID-Live-Auslesung"],format_func=option_formatter(),key="coding_mode")
+    mode=st.radio(t("Werkzeug"),["Parameterdatenbank","XML-Explorer","XML-Vergleich","DID-Explorer","Forschungsreferenzen","DID-Originalsicherung","DID-Blockvergleich","DID-Live-Auslesung","XML- & RPO-Kompatibilität"],format_func=option_formatter(),key="coding_mode")
     if mode=="Parameterdatenbank":
         rows=c.catalog(profile)
         did=st.selectbox("DID",["All","00A1","00A3","00A5"],key="coding_did")
@@ -87,12 +87,39 @@ def render_coding_database():
             st.warning(t("Sicherung enthält private Originaldaten und ist nicht verschlüsselt."))
             st.json(r)
             save(r,"ipc_recorded_blocks")
+    elif mode=="XML- & RPO-Kompatibilität":
+        st.subheader(t("IPC-Familienprüfung"))
+        st.info(t("Definition, RPO-Ausstattung und Originalauslesung bleiben getrennte Nachweise. Kein Schreibzugriff."))
+        st.dataframe(pd.DataFrame(ipc_config.REFERENCES),hide_index=True)
+        with st.expander(t("Adapter-Kompatibilität")):
+            st.dataframe(pd.DataFrame(ipc_config.ADAPTERS),hide_index=True)
+        xf=st.file_uploader(t("Autorisierte IPC-Konfigurationsdefinition (XML)"),type=["xml"],key="config_xml")
+        sf=st.file_uploader(t("IPC-Identifikation oder Live-Originalsicherung (JSON)"),type=["json"],key="config_identity")
+        rf=st.file_uploader(t("RPO-Liste oder XML-BuildRecord"),type=["txt","xml","bld"],key="config_rpo_file")
+        rpotext=st.text_area(t("Alternativ: RPO-Codes (z. B. UDD)"),max_chars=8192,key="config_rpo_text")
+        xmlid=st.text_input(t("Dokumentierte XML-Konfigurationsnummer (optional)"),max_chars=8,key="config_xml_id")
+        complete=st.checkbox(t("RPO-Liste laut eigener Dokumentation vollständig."),key="config_rpo_complete")
+        if xf:
+            definition=ipc_config.inspect_definition(read(xf),profile)
+            st.metric(t("Erkannte Parameterdefinitionen"),len(definition["fields"]))
+            st.code(definition["source_sha256"],language=None)
+            st.dataframe(pd.DataFrame([{k:v for k,v in x.items() if k!="neutral_rules"} for x in definition["fields"]]),hide_index=True)
+            ident=ipc_config.fingerprint(multibrand.loads(read(sf))) if sf else None
+            if rf and rpotext.strip():
+                raise ValueError("Select exactly one RPO input")
+            rpos=ipc_config.import_rpos(read(rf) if rf else rpotext.encode()) if rf or rpotext.strip() else None
+            result=ipc_config.assess(profile,definition,ident,rpos,complete,xmlid.strip())
+            st.warning(t("Keine Schreibfreigabe. Ein deklarierter Match ist kein Kompatibilitätsnachweis."))
+            st.json(result)
+            save(definition,"ipc_definition_inventory")
+            save(result,"ipc_compatibility_evidence")
     elif mode=="DID-Live-Auslesung":
         st.warning(t("Experimentelle Auslesung. Nur dokumentiertes ISO-TP-IPC-Netz; kein Schreibzugriff."))
         if profile!="Insignia A UDD":
             st.info(t("Nur für das Insignia-A-UDD-Rechercheprofil vorgesehen."))
             return
         alias=st.text_input(t("Privates Fahrzeugkürzel (keine FIN)"),max_chars=128,key="baseline_alias")
+        backend=st.selectbox(t("Diagnosetransport"),["python-can / can-isotp / udsoncan","Linux kernel ISO-TP"],key="baseline_backend")
         iface=st.text_input("SocketCAN",value="can0",key="baseline_iface")
         tx=st.text_input(t("Dokumentierte physische IPC-Request-ID (Hex)"),key="baseline_tx")
         rx=st.text_input(t("Dokumentierte IPC-Response-ID (Hex)"),key="baseline_rx")
@@ -100,7 +127,8 @@ def render_coding_database():
         st.caption(t("Benötigt geeignetes Linux SocketCAN/ISO-TP-Interface. Nicht für Vgate iCar Pro BLE freigegeben."))
         if st.button(t("Originalblöcke zweimal lesen"),disabled=not (ready and alias.strip() and iface and rx and tx),key="baseline_run"):
             st.session_state.pop("live_ipc_baseline",None)
-            with customizer.open_transport(iface,rx,tx) as transport:
+            opener=transport_uds.open_library_transport if backend=="python-can / can-isotp / udsoncan" else customizer.open_transport
+            with opener(iface,rx,tx) as transport:
                 result=baseline.acquire(transport,alias,{"interface":iface,"rx":rx,"tx":tx})
             st.session_state["live_ipc_baseline"]=result
         result=st.session_state.get("live_ipc_baseline")
