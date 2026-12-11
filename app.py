@@ -23,8 +23,8 @@ from personalization_ui import render_personalization
 from coding_database_ui import render_coding_database
 from shortcut_ui import render_shortcuts
 
-st.set_page_config(page_title="Opel Decode Studio 4.4", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 4.4")
+st.set_page_config(page_title="Opel Decode Studio 4.5", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 4.5")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
 st.sidebar.header(t("Analyse-Module"))
