@@ -712,3 +712,24 @@ EN.update({
   "Keine Schreibfreigabe. Ein deklarierter Match ist kein Kompatibilitätsnachweis.": "Writing disabled. A declared match is not compatibility proof.",
   "Diagnosetransport": "Diagnostic transport"
 })
+
+EN.update({
+  "Lichtsequenz-Editor": "Light sequence editor",
+  "Nur Bildschirmvorschau. Keine CAN-Befehle, keine Fahrzeugansteuerung.": "Screen preview only. No CAN commands or vehicle control.",
+  "Blinker links / rechts": "Left / right indicators",
+  "Tagfahrlicht links / rechts": "Left / right daytime running lights",
+  "Begrüßungslicht": "Welcome lights",
+  "Eigene Sequenz": "Custom sequence",
+  "Vorlage": "Template",
+  "Lichtprojekt laden (JSON)": "Load light project (JSON)",
+  "Anzahl Schritte": "Number of steps",
+  "Wiederholungen": "Repeats",
+  "Schritt": "Step",
+  "Dauer (ms)": "Duration (ms)",
+  "Aktive Leuchten": "Active lamps",
+  "Gesamtdauer": "Total duration",
+  "Start (ms)": "Start (ms)",
+  "Ende (ms)": "End (ms)",
+  "Lichtprojekt speichern": "Save light project",
+  "Logische Leuchten, keine bestätigten BCM-Ausgänge. Am Ende wird die Bildschirmvorschau ausgeschaltet.": "Logical lamps, not verified BCM outputs. Screen preview switches off at the end."
+})
