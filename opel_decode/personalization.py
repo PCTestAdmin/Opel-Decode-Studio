@@ -29,6 +29,8 @@ CATALOG={
     "startup_logo":("HMI","Startlogo und Animation",(),"hmi"),
     "languages":("HMI","Zusätzliche Anzeigesprachen",(),"hmi"),
     "welcome_lights":("BCM","Begrüßungsbeleuchtung",(),"research"),
+    "unlock_feedback":("BCM","Lichtsignal beim Entriegeln",(),"research"),
+    "welcome_animation":("BCM","Individuelle Lichtanimation",(),"research"),
     "follow_me_home":("BCM","Coming-/Leaving-Home-Zeit",(),"research"),
     "comfort_windows":("BCM","Komfort-Fensterbedienung",(),"research"),
     "mirror_fold":("DDM","Spiegelanklappung",(),"research"),
