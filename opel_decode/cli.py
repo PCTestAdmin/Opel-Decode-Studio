@@ -1,7 +1,9 @@
 import argparse
 import json
 from pathlib import Path
-from . import binary, canlog, diagnostics, cluster
+from . import binary, canlog, diagnostics, cluster, coding_database, multibrand
+from .api import OpelIPC, models, API_VERSION, analyze_can, analyze_diagnostics
+from . import __version__
 
 def read(path, limit, text=False):
     with open(path,"rb") as f:
@@ -12,6 +14,7 @@ def read(path, limit, text=False):
 
 def main():
     p=argparse.ArgumentParser(description="Opel Decode Studio: offline read-only analysis")
+    p.add_argument("--version",action="version",version=__version__+" (SDK "+API_VERSION+")")
     sub=p.add_subparsers(dest="command",required=True)
     b=sub.add_parser("binary");b.add_argument("file");b.add_argument("--block",type=int,default=4096)
     d=sub.add_parser("diff");d.add_argument("a");d.add_argument("b")
@@ -21,22 +24,39 @@ def main():
     cl=sub.add_parser("cluster-id");cl.add_argument("hex")
     cap=sub.add_parser("cluster-log");cap.add_argument("log");cap.add_argument("--response-id",required=True);cap.add_argument("--interface")
     dump=sub.add_parser("cluster-dump");dump.add_argument("file")
+    sub.add_parser("models",help="List Opel model profiles")
+    for command in ("ipc-catalog","ipc-xml","ipc-assess"):
+        cmd=sub.add_parser(command)
+        cmd.add_argument("--profile",choices=coding_database.PROFILES,default="Insignia A UDD")
+        if command!="ipc-catalog":
+            cmd.add_argument("xml")
+        if command=="ipc-assess":
+            cmd.add_argument("--identity")
+            cmd.add_argument("--rpos")
+            cmd.add_argument("--rpos-complete",action="store_true")
+            cmd.add_argument("--xml-id",default="")
     args=p.parse_args()
     try:
-        if args.command=="binary":
+        if args.command=="models":
+            result={"models":models()}
+        elif args.command=="ipc-catalog":
+            result=OpelIPC(args.profile).catalog()
+        elif args.command=="ipc-xml":
+            result=OpelIPC(args.profile).inspect_xml(read(args.xml,coding_database.LIMIT))
+        elif args.command=="ipc-assess":
+            identity=multibrand.loads(read(args.identity,1024*1024)) if args.identity else None
+            rpos=read(args.rpos,1024*1024) if args.rpos else None
+            result=OpelIPC(args.profile).assess(read(args.xml,coding_database.LIMIT),identity=identity,rpos=rpos,rpos_complete=args.rpos_complete,xml_id=args.xml_id)
+        elif args.command=="binary":
             data=read(args.file,binary.LIMIT)
             result=binary.analyze(data,args.block)
             result["strings"]=binary.strings(data)
         elif args.command=="diff":
             result=binary.compare(read(args.a,binary.LIMIT),read(args.b,binary.LIMIT))
         elif args.command=="can":
-            frames,errors,total=canlog.parse(read(args.log,canlog.MAX_LOG,True))
-            result={**canlog.statistics(frames),"parse_errors":errors,"parse_error_count":total}
-            if args.dbc:
-                db=canlog.load_dbc(read(args.dbc,2*1024*1024,True))
-                result["decoded"]=canlog.decode(frames,db)
+            result=analyze_can(read(args.log,canlog.MAX_LOG,True),dbc=read(args.dbc,2*1024*1024,True) if args.dbc else None)
         elif args.command=="diag":
-            result=diagnostics.analyze_log(read(args.log,canlog.MAX_LOG,True))
+            result=analyze_diagnostics(read(args.log,canlog.MAX_LOG,True))
         elif args.command=="cluster-id":
             result=cluster.identity(args.hex)
         elif args.command=="cluster-log":
