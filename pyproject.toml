@@ -7,7 +7,7 @@ name = "opel-decode-studio"
 version = "4.4.0"
 description = "Read-only Opel diagnostic and data workbench"
 requires-python = ">=3.10"
-dependencies = ["cantools>=40,<46", "cryptography>=44,<50"]
+dependencies = ["cantools>=40,<46", "cryptography>=44,<50", "python-can>=4.4,<5", "can-isotp>=2,<3", "udsoncan>=1.21,<2"]
 [project.optional-dependencies]
 gui = ["streamlit>=1.40,<2", "pandas>=2,<4", "plotly>=5,<7", "bleak>=0.22,<4"]
 ble = ["bleak>=0.22,<4"]
