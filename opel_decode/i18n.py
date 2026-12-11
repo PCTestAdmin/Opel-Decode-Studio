@@ -733,3 +733,31 @@ EN.update({
   "Lichtprojekt speichern": "Save light project",
   "Logische Leuchten, keine bestätigten BCM-Ausgänge. Am Ende wird die Bildschirmvorschau ausgeschaltet.": "Logical lamps, not verified BCM outputs. Screen preview switches off at the end."
 })
+
+EN.update({
+  "Meine Garage": "My garage",
+  "Profil übernehmen": "Import profile",
+  "Fahrzeugprofil speichern": "Save vehicle profile",
+  "Jede Zeile ist eine virtuelle Leuchte. Jede Spalte ist ein Zeitschritt.": "Each row is a virtual lamp and each column a time slot.",
+  "Leuchte": "Lamp",
+  "Entwurf und Evidenzprüfung. Keine ECU-Schreibzugriffe oder realen Lichtshows.": "Design and evidence checks only. No ECU writes or real light shows.",
+  "Zuerst ein Fahrzeugprofil speichern oder importieren.": "Save or import a vehicle profile first.",
+  "Lichtentwurf übernehmen": "Use light design",
+  "Lichtentwurf übernommen.": "Light design selected.",
+  "Historische Stellgliedlisten sind keine bestätigten Ausgänge am eigenen Fahrzeug.": "Historical actuator listings do not verify outputs on your own vehicle.",
+  "Fahrzeugmodus": "Vehicle mode",
+  "Gewünschte Funktionen": "Desired features",
+  "Auslöser (Konzept)": "Trigger (concept only)",
+  "manual_preview": "Manual preview",
+  "unlock_concept": "Unlock concept",
+  "lock_concept": "Lock concept",
+  "Übernommenen Lichtentwurf einbinden": "Include selected light design",
+  "Entwurf für Prüfung übernehmen": "Select design for assessment",
+  "Entwurf übernommen.": "Design selected.",
+  "Experience-Projekt laden (JSON)": "Load experience project (JSON)",
+  "Zuerst einen Experience-Entwurf übernehmen oder laden.": "Select or load an experience design first.",
+  "Projekt gehört zu einem anderen Fahrzeugprofil.": "Project belongs to a different vehicle profile.",
+  "Benötigte Steuergeräte": "Required control modules",
+  "Modelljahr": "Model year",
+  "Privates Fahrzeugkürzel": "Private vehicle alias"
+})
