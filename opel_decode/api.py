@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Any, Literal
 from . import (binary, canlog, coding_database, customizer, diagnostics,
                ipc_config, ipc_live_baseline, ipc_research, multibrand,
-               transport_uds, lighting)
+               transport_uds, lighting, light_sequences)
 
 API_VERSION = "1.0"
 Report = dict[str, Any]
@@ -166,6 +166,21 @@ class OpelLighting:
         if self.model != "Insignia A":
             raise ValueError("Experimental identity path scoped to Insignia A")
         return lighting.bcm_identity(endpoint, confirmed)
+
+    def sequence_preset(self, name: str) -> Report:
+        return light_sequences.preset(name)
+
+    def build_sequence(self, steps: list[Report], repeat: int = 1) -> Report:
+        return light_sequences.build(steps, repeat)
+
+    def verify_sequence(self, project: Report) -> Report:
+        return light_sequences.verify(project)
+
+    def sequence_timeline(self, project: Report) -> list[Report]:
+        return light_sequences.timeline(project)
+
+    def sample_sequence(self, project: Report, ms: int) -> Report:
+        return light_sequences.sample(project, ms)
 
     def preview(self, frames: list[Report]) -> Report:
         return lighting.preview(frames)
