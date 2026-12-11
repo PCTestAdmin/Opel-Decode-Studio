@@ -12,14 +12,14 @@ from dataclasses import dataclass
 from typing import Any, Literal
 from . import (binary, canlog, coding_database, customizer, diagnostics,
                ipc_config, ipc_live_baseline, ipc_research, multibrand,
-               transport_uds)
+               transport_uds, lighting)
 
 API_VERSION = "1.0"
 Report = dict[str, Any]
 Backend = Literal["library", "kernel"]
 
 __all__ = [
-    "API_VERSION", "OpelIPC", "PhysicalEndpoint", "analyze_can",
+    "API_VERSION", "OpelIPC", "OpelLighting", "PhysicalEndpoint", "analyze_can",
     "analyze_diagnostics", "analyze_binary", "vehicle_profile", "models",
 ]
 
@@ -135,6 +135,43 @@ class OpelIPC:
         if self.profile != "Insignia A UDD":
             raise ValueError("Live baseline restricted to Insignia A UDD")
         return ipc_live_baseline.compare(before, after)
+
+
+@dataclass(frozen=True)
+class OpelLighting:
+    """Documented factory menu workflow and non-executable light previews."""
+    model: str = "Insignia A"
+
+    def __post_init__(self):
+        lighting.catalog(self.model)
+
+    def catalog(self) -> list[Report]:
+        return lighting.catalog(self.model)
+
+    def observe(self, profile: Report, feature: str, value: str, choices: list[str], *, confirmed: bool = False) -> Report:
+        if profile.get("model") != self.model:
+            raise ValueError("Selected model differs from observation")
+        return lighting.observe(profile, feature, value, choices, confirmed)
+
+    def plan(self, before: Report, desired: str) -> Report:
+        if before.get("profile", {}).get("model") != self.model:
+            raise ValueError("Selected model differs from observation")
+        return lighting.plan(before, desired)
+
+    def compare(self, before: Report, after: Report, desired: str) -> Report:
+        self.plan(before, desired)
+        return lighting.compare(before, after, desired)
+
+    def read_bcm_identity(self, endpoint: PhysicalEndpoint, *, confirmed: bool = False) -> Report:
+        if self.model != "Insignia A":
+            raise ValueError("Experimental identity path scoped to Insignia A")
+        return lighting.bcm_identity(endpoint, confirmed)
+
+    def preview(self, frames: list[Report]) -> Report:
+        return lighting.preview(frames)
+
+    def sample(self, animation: Report, ms: float) -> Report:
+        return lighting.sample(animation, ms)
 
 
 def models() -> tuple[str, ...]:
