@@ -19,6 +19,7 @@ class ReadOnlyConnection:
         self._failed=False
 
     def send(self,data):
+        from udsoncan import Request
         from udsoncan.services import ReadDataByIdentifier
         if self._failed or self._error.is_set() or self._pending is not None:
             self._failed=True
@@ -27,7 +28,7 @@ class ReadOnlyConnection:
             self._failed=True
             raise ValueError("Only documented baseline ReadDataByIdentifier requests are allowed")
         did=int.from_bytes(data[1:],"big")
-        req=ReadDataByIdentifier.make_request(did).get_payload()
+        req=Request(service=ReadDataByIdentifier, data=did.to_bytes(2,"big")).get_payload()
         if req!=data:
             self._failed=True
             raise ValueError("Unexpected UDS request encoding")
