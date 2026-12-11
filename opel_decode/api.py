@@ -68,6 +68,16 @@ class OpelIPC:
     def inspect_xml(self, raw: bytes) -> Report:
         return ipc_config.inspect_definition(raw, self.profile)
 
+    def inspect_recorded_xml(self, raw: bytes) -> Report:
+        """Inspect named XML values; never treat them as authenticated readback."""
+        return coding_database.inspect_xml(raw, self.profile)
+
+    def compare_xml(self, before: bytes, after: bytes) -> Report:
+        return coding_database.compare(before, after, self.profile)
+
+    def adapter_references(self) -> list[Report]:
+        return deepcopy(list(ipc_config.ADAPTERS))
+
     def import_rpos(self, raw: bytes) -> Report:
         return ipc_config.import_rpos(raw)
 
