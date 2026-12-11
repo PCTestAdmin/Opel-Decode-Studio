@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 from opel_decode import personalization as p, multibrand as v
 from opel_decode.ui_language import t, option_formatter
+from opel_decode.light_sequence_ui import render_light_sequences
 
 LIMIT=16*1024*1024
 
@@ -60,7 +61,10 @@ def choose(obs,mode,prefix):
 def render_personalization():
     st.header("Opel Personalization Studio")
     st.error(t("Offline-Planung. Keine ECU-Codierung oder automatische Wiederherstellung."))
-    mode=st.radio(t("Werkzeug"),["Funktionskatalog","Original sichern","Basic","Expert","Nachher vergleichen"],format_func=option_formatter(),key="personal_mode")
+    mode=st.radio(t("Werkzeug"),["Funktionskatalog","Original sichern","Basic","Expert","Nachher vergleichen","Lichtsequenz-Editor"],format_func=option_formatter(),key="personal_mode")
+    if mode=="Lichtsequenz-Editor":
+        render_light_sequences()
+        return
     if mode=="Funktionskatalog":
         model=st.selectbox(t("Opel-Baureihe"),v.MODELS,format_func=option_formatter(),key="personal_model")
         module=st.selectbox(t("Steuergerät"),list(p.MODULES),format_func=lambda x:x+" · "+p.MODULES[x],key="personal_catalog_module")
