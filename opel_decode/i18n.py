@@ -696,3 +696,19 @@ EN.update({
   "Originalblöcke zweimal lesen": "Read original blocks twice",
   "Zwei übereinstimmende Auslesungen. Firmware-Kompatibilität weiterhin ungeprüft.": "Two matching reads. Firmware compatibility remains unverified."
 })
+
+EN.update({
+  "XML- & RPO-Kompatibilität": "XML & RPO compatibility",
+  "IPC-Familienprüfung": "IPC family assessment",
+  "Definition, RPO-Ausstattung und Originalauslesung bleiben getrennte Nachweise. Kein Schreibzugriff.": "Definition, RPO equipment and original readback are separate evidence. No write access.",
+  "Adapter-Kompatibilität": "Adapter compatibility",
+  "Autorisierte IPC-Konfigurationsdefinition (XML)": "Authorized IPC configuration definition (XML)",
+  "IPC-Identifikation oder Live-Originalsicherung (JSON)": "IPC identification or live baseline (JSON)",
+  "RPO-Liste oder XML-BuildRecord": "RPO list or XML build record",
+  "Alternativ: RPO-Codes (z. B. UDD)": "Alternatively: RPO codes (e.g. UDD)",
+  "Dokumentierte XML-Konfigurationsnummer (optional)": "Documented XML configuration number (optional)",
+  "RPO-Liste laut eigener Dokumentation vollständig.": "RPO list complete according to my documentation.",
+  "Erkannte Parameterdefinitionen": "Detected parameter definitions",
+  "Keine Schreibfreigabe. Ein deklarierter Match ist kein Kompatibilitätsnachweis.": "Writing disabled. A declared match is not compatibility proof.",
+  "Diagnosetransport": "Diagnostic transport"
+})
