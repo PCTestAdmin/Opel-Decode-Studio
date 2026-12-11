@@ -12,14 +12,14 @@ from dataclasses import dataclass
 from typing import Any, Literal
 from . import (binary, canlog, coding_database, customizer, diagnostics,
                ipc_config, ipc_live_baseline, ipc_research, multibrand,
-               transport_uds, lighting, light_sequences)
+               transport_uds, lighting, light_sequences, experience)
 
 API_VERSION = "1.0"
 Report = dict[str, Any]
 Backend = Literal["library", "kernel"]
 
 __all__ = [
-    "API_VERSION", "OpelIPC", "OpelLighting", "PhysicalEndpoint", "analyze_can",
+    "API_VERSION", "OpelIPC", "OpelLighting", "OpelExperience", "PhysicalEndpoint", "analyze_can",
     "analyze_diagnostics", "analyze_binary", "vehicle_profile", "models",
 ]
 
@@ -187,6 +187,30 @@ class OpelLighting:
 
     def sample(self, animation: Report, ms: float) -> Report:
         return lighting.sample(animation, ms)
+
+
+class OpelExperience:
+    """Offline experience projects; never an executable coding plan."""
+
+    @staticmethod
+    def build(profile: Report, mode: str, sequence: Report | None = None, trigger: str = "manual_preview", goals: list[str] | None = None) -> Report:
+        return experience.build(profile, mode, sequence, trigger, goals)
+
+    @staticmethod
+    def verify(project: Report) -> Report:
+        return experience.verify(project)
+
+    @staticmethod
+    def readiness(project: Report) -> Report:
+        return experience.readiness(project)
+
+    @staticmethod
+    def capability_catalog(profile: Report) -> list[Report]:
+        return experience.capability_catalog(profile)
+
+    @staticmethod
+    def from_tracks(tracks: dict[str, list[bool]], slot_ms: int = 500, repeat: int = 1) -> Report:
+        return experience.from_tracks(tracks, slot_ms, repeat)
 
 
 def models() -> tuple[str, ...]:
