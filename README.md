@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 4.5.0 | Python 3.10+ | Deutsch / English | Local-first
+Version 4.6.0 | Python 3.10+ | Deutsch / English | Local-first
 
 An Opel-only workbench for authorized diagnostics across model generations, with a dedicated Insignia A UDD workflow.
 
@@ -34,8 +34,14 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 3. Windows: run `start-windows.bat`. Linux/macOS: run `sh start-linux.sh`.
 4. Open http://127.0.0.1:8501 and choose **Sprache / Language**.
 
+## Python SDK
+
+Install the SDK without the GUI: `python -m pip install git+https://github.com/PCTestAdmin/Opel-Decode-Studio.git`.
+Import `OpelIPC` from `opel_decode.api`, or use the `opel-decode` command-line tool.
+
 ## Documentation
 
+- [Python SDK and CLI](docs/SDK.md)
 - [Coding Database](docs/CODING-DATABASE.md)
 - [Personalization Studio](docs/PERSONALIZATION.md)
 - [Opel Vehicle Center](docs/OPEL-VEHICLE-CENTER.md)
