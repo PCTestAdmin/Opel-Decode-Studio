@@ -12,14 +12,14 @@ from dataclasses import dataclass
 from typing import Any, Literal
 from . import (binary, canlog, coding_database, customizer, diagnostics,
                ipc_config, ipc_live_baseline, ipc_research, multibrand,
-               transport_uds, lighting, light_sequences, experience)
+               transport_uds, lighting, light_sequences, experience, innovation)
 
 API_VERSION = "1.0"
 Report = dict[str, Any]
 Backend = Literal["library", "kernel"]
 
 __all__ = [
-    "API_VERSION", "OpelIPC", "OpelLighting", "OpelExperience", "PhysicalEndpoint", "analyze_can",
+    "API_VERSION", "OpelIPC", "OpelLighting", "OpelExperience", "OpelInnovation", "PhysicalEndpoint", "analyze_can",
     "analyze_diagnostics", "analyze_binary", "vehicle_profile", "models",
 ]
 
@@ -211,6 +211,16 @@ class OpelExperience:
     @staticmethod
     def from_tracks(tracks: dict[str, list[bool]], slot_ms: int = 500, repeat: int = 1) -> Report:
         return experience.from_tracks(tracks, slot_ms, repeat)
+
+
+class OpelInnovation:
+    """Research reports and offline scenario checks."""
+
+    passport = staticmethod(innovation.passport)
+    verify_passport = staticmethod(innovation.verify_passport)
+    compare_passports = staticmethod(innovation.compare_passports)
+    detective = staticmethod(innovation.detective)
+    scenario = staticmethod(innovation.scenario)
 
 
 def models() -> tuple[str, ...]:
