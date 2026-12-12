@@ -816,3 +816,28 @@ EN.update({
   "Funktionsübersicht": "Feature overview",
   "Rückfahrkamera": "Rear view camera"
 })
+
+EN.update({
+  "iCar Pro BLE / ELM327 · Nur lesende Motordiagnose.": "iCar Pro BLE / ELM327 · Read-only engine diagnostics.",
+  "OPL Monitor am Insignia A B20DTH mit iCar Pro erfolgreich getestet (Nutzerbericht). Eigene Messung noch nicht hardwarevalidiert.": "User reports OPL Monitor working with iCar Pro on Insignia A B20DTH. This implementation is not yet hardware-validated.",
+  "DPF Pro benötigt ein Dieselprofil mit dokumentiertem Standard-Motorendpunkt.": "DPF Pro requires a diesel profile with documented standard engine endpoint.",
+  "Aufnahmedauer (s)": "Recording duration (s)",
+  "Messintervall (s)": "Polling pause (s)",
+  "Experimentelle B20DTH-Referenzabfragen": "Experimental B20DTH reference queries",
+  "Community-Hinweise: Distanz nur als Kandidat, Ruß nur als Rohwert. Keine bestätigte Umrechnung.": "Community references: distance candidate only; soot raw value only. Scaling unverified.",
+  "Standard-Motorendpunkt bestätigt; Fahrzeug sicher abgestellt, geeignete Belüftung. Andere OBD-Apps geschlossen.": "Standard engine endpoint confirmed; safely parked, suitable ventilation. Other OBD apps closed.",
+  "DPF-Aufzeichnung starten": "Start DPF recording",
+  "Zuletzt gemeldete Regeneration": "Last reported regeneration",
+  "Aktiv": "Active",
+  "Inaktiv": "Inactive",
+  "Unbekannt": "Unknown",
+  "regeneration_started": "Regeneration start observed",
+  "regeneration_ended": "Regeneration end observed",
+  "DPF-Aufzeichnungen oder Historie laden": "Load DPF recordings or history",
+  "Aufzeichnungen übernehmen": "Import recordings",
+  "Aufzeichnung": "Recording",
+  "Gespeicherte Messung, kein aktueller Fahrzeugstatus.": "Saved recording, not current vehicle state.",
+  "Regenerationshistorie": "Regeneration history",
+  "Dauer = beobachteter aktiver Zeitraum, nicht zwingend vollständige Regeneration. Messlücken gelten als unbekannt.": "Duration is observed active span, not necessarily a complete regeneration. Gaps are unknown.",
+  "Historie lokal als JSON speichern und später wieder laden. Keine Hintergrundüberwachung.": "Save history locally as JSON and reimport it later. No background monitoring."
+})
