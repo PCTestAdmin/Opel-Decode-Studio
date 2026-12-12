@@ -5,6 +5,7 @@ import streamlit as st
 from . import monitor as m, multibrand as v, personalization as p
 from .audit_vault import parse_json
 from .ui_language import t
+from .dpf_pro_ui import render as render_dpf_pro
 
 def save(report,name):
     st.download_button(t("JSON-Bericht speichern"),json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),name+".json","application/json",key="monitor_"+name)
@@ -127,8 +128,9 @@ def service():
 def render():
     st.header("Opel Monitor Center")
     st.warning(t("Unabhängige Implementierung. Keine OPL-Monitor-Codeübernahme. Keine ECU-Schreibzugriffe."))
-    mode=st.radio(t("Werkzeug"),["Funktionsübersicht","DPF Monitor","Steuergeräte-Fehlerspeicher","HMI Personalization","Ölservice"],format_func=t,key="monitor_mode")
-    if mode=="DPF Monitor":dpf()
+    mode=st.radio(t("Werkzeug"),["Funktionsübersicht","DPF Monitor","DPF Monitor Pro","Steuergeräte-Fehlerspeicher","HMI Personalization","Ölservice"],format_func=t,key="monitor_mode")
+    if mode=="DPF Monitor Pro":render_dpf_pro()
+    elif mode=="DPF Monitor":dpf()
     elif mode=="Steuergeräte-Fehlerspeicher":dtc()
     elif mode=="HMI Personalization":hmi()
     elif mode=="Ölservice":service()
