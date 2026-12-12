@@ -23,13 +23,14 @@ from personalization_ui import render_personalization
 from coding_database_ui import render_coding_database
 from shortcut_ui import render_shortcuts
 from opel_decode.experience_ui import render as render_experience
+from opel_decode.monitor_ui import render as render_monitor
 
 st.set_page_config(page_title="Opel Decode Studio 5.1", page_icon="⚡", layout="wide")
 st.title("⚡ Opel Decode Studio 5.1")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
 st.sidebar.header(t("Analyse-Module"))
-page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Opel Vehicle Center","Opel Experience Studio","Opel Personalization Studio","Opel Coding Database","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","IPC Evidence Lab","IPC Gesture Lab","Custom Shortcut Studio","Steering Button Learner","Steering Button Replay","Live Steering & Virtual IPC","CAN Flight Recorder","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
+page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Opel Vehicle Center","Opel Monitor Center","Opel Experience Studio","Opel Personalization Studio","Opel Coding Database","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","IPC Evidence Lab","IPC Gesture Lab","Custom Shortcut Studio","Steering Button Learner","Steering Button Replay","Live Steering & Virtual IPC","CAN Flight Recorder","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
 st.sidebar.info(t("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten."))
 ROOT=Path(__file__).parent
 
@@ -127,6 +128,8 @@ try:
         export(result,"diagnostics")
     elif page=="Opel Coding Database":
         render_coding_database()
+    elif page=="Opel Monitor Center":
+        render_monitor()
     elif page=="Opel Experience Studio":
         render_experience()
     elif page=="Opel Personalization Studio":
