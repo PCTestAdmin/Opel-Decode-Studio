@@ -183,3 +183,10 @@ def history(profile,reports):
         events.extend({"recording_utc":r["captured_utc"],"recording_sha256":r["sha256"],**x} for x in result["events"])
     return {"schema":"opel-dpf-pro-history-v1","profile":profile,"recordings":ordered,"episodes":episodes,"events":events,
             "note":"No cross-recording episode merge; gaps are unknown. Hashes are integrity checks only.","write_enabled":False}
+
+async def record_ble(address,profile,seconds=60,interval=5,candidates=False,confirmed=False,on_sample=None):
+    if confirmed is not True:
+        raise PermissionError("Confirm standard engine endpoint and safely parked vehicle in suitable ventilation")
+    _settings(seconds,interval,candidates);_profile(profile,candidates)
+    result=await ble.run(address,dpf_recording=(profile,seconds,interval,candidates,on_sample))
+    return result["dpf"]
