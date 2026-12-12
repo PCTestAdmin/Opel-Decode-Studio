@@ -5,6 +5,7 @@ import streamlit as st
 from . import experience as e, light_sequences as lights, multibrand as v, personalization as p
 from .light_sequence_ui import _player
 from .ui_language import t
+from .innovation_ui import passport_ui, detective_ui, scenario_ui
 
 def _download(data,name):
     st.download_button(t("JSON-Bericht speichern"),json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False),name+".json","application/json",key=name)
@@ -59,7 +60,16 @@ def render():
         st.info(t("Zuerst ein Fahrzeugprofil speichern oder importieren."))
         return
     st.write(f'{profile["alias"]} · {profile["model"]} · {profile["year"]}')
-    mode=st.radio(t("Werkzeug"),["Experience Profiles","Light Designer Pro","BCM Explorer","Compatibility Center"],horizontal=True,key="exp_workspace")
+    mode=st.radio(t("Werkzeug"),["Experience Profiles","Light Designer Pro","BCM Explorer","Compatibility Center","ECU Passport","Coding Detective","Scenario Lab"],horizontal=True,key="exp_workspace")
+    if mode=="ECU Passport":
+        passport_ui(profile)
+        return
+    if mode=="Coding Detective":
+        detective_ui(profile)
+        return
+    if mode=="Scenario Lab":
+        scenario_ui(profile)
+        return
     if mode=="Light Designer Pro":
         try:
             project=_tracks()
