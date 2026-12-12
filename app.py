@@ -24,8 +24,8 @@ from coding_database_ui import render_coding_database
 from shortcut_ui import render_shortcuts
 from opel_decode.experience_ui import render as render_experience
 
-st.set_page_config(page_title="Opel Decode Studio 5.0", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 5.0")
+st.set_page_config(page_title="Opel Decode Studio 5.1", page_icon="⚡", layout="wide")
+st.title("⚡ Opel Decode Studio 5.1")
 st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
 st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
 st.sidebar.header(t("Analyse-Module"))
@@ -196,7 +196,7 @@ try:
             st.info(t("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses."))
     else:
         st.header(t("Über Opel Decode Studio"))
-        st.markdown(t("**Version 5.0** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
+        st.markdown(t("**Version 5.1** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
         st.warning(t("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar."))
 except Exception as exc:
     st.error(str(exc))
