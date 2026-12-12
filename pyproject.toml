@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opel-decode-studio"
-version = "5.0.0"
+version = "5.1.0"
 description = "Opel diagnostic SDK and read-only IPC configuration evidence workbench"
 readme = "README.md"
 requires-python = ">=3.10"
