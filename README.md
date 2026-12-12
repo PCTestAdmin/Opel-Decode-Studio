@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 5.2.0 · Experience Edition | Python 3.10+ | Deutsch / English | Local-first
+Version 5.3.0 · Experience Edition | Python 3.10+ | Deutsch / English | Local-first
 
 An Opel-only workbench for authorized diagnostics across model generations, with a dedicated Insignia A UDD workflow.
 
@@ -12,7 +12,7 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 
 ## Explore the workbench
 
-- **Opel Monitor Center** - standard DPF readback/import, module DTC reports and explicit endpoint reads, HMI change planning and oil service records.
+- **Opel Monitor Center** - DPF Monitor Pro BLE recording, regeneration status and history, standard DPF readback/import, module DTC reports and explicit endpoint reads, HMI change planning and oil service records.
 
 - **Opel Experience Studio** - session garage, 16-track light timeline, reusable vehicle modes, BCM research and project compatibility checks. ECU Passport, Coding Detective and Scenario Lab are included.
 
@@ -45,6 +45,7 @@ Import `OpelIPC` from `opel_decode.api`, or use the `opel-decode` command-line t
 
 ## Documentation
 
+- [DPF Monitor Pro](docs/DPF-PRO.md)
 - [Monitor Center](docs/MONITOR.md)
 - [Innovation Lab](docs/INNOVATION.md)
 - [Experience Edition](docs/EXPERIENCE.md)
