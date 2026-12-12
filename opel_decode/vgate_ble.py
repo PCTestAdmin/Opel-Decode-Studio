@@ -170,11 +170,11 @@ class ElmSession:
             await asyncio.sleep(.1)
         return out
 
-async def run(address, ipc=None, recording=None, health_profile=None):
+async def run(address, ipc=None, recording=None, health_profile=None, dpf_recording=None):
     """One bounded, explicitly initiated BLE session; always disconnect."""
     if not isinstance(address,str) or not 1<=len(address)<=64:
         raise ValueError("Select an adapter from the scan")
-    if sum(x is not None for x in (ipc,recording,health_profile))>1:
+    if sum(x is not None for x in (ipc,recording,health_profile,dpf_recording))>1:
         raise ValueError("Choose only one acquisition mode")
     if ipc is not None:
         validate_ipc(*ipc)
@@ -199,6 +199,9 @@ async def run(address, ipc=None, recording=None, health_profile=None):
                 report["recording"]=await collect(session,*recording)
             if health_profile is not None:
                 report["health"]=await multibrand.scan(session,health_profile)
+            if dpf_recording is not None:
+                from .dpf_pro import collect
+                report["dpf"]=await collect(session,*dpf_recording)
             return report
         finally:
             if client.is_connected:
