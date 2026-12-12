@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Any, Literal
 from . import (binary, canlog, coding_database, customizer, diagnostics,
                ipc_config, ipc_live_baseline, ipc_research, multibrand,
-               transport_uds, lighting, light_sequences, experience, innovation, monitor)
+               transport_uds, lighting, light_sequences, experience, innovation, monitor, dpf_pro)
 
 API_VERSION = "1.0"
 Report = dict[str, Any]
@@ -233,6 +233,11 @@ class OpelMonitor:
     read_module_dtc = staticmethod(monitor.read_module_dtc)
     hmi_plan = staticmethod(monitor.hmi_plan)
     oil_service = staticmethod(monitor.oil_service)
+    record_dpf_ble = staticmethod(dpf_pro.record_ble)
+    analyze_dpf_recording = staticmethod(dpf_pro.analyze)
+    verify_dpf_recording = staticmethod(dpf_pro.verify)
+    dpf_history = staticmethod(dpf_pro.history)
+    decode_dpf_candidate = staticmethod(dpf_pro.decode_candidate)
 
 
 def models() -> tuple[str, ...]:
