@@ -788,3 +788,31 @@ EN.update({
   "Testszenario": "Test scenario",
   "Am Replay-Ende wird die virtuelle Ausgabe beendet.": "Virtual output ends when replay ends."
 })
+
+EN.update({
+  "Standardisierte SAE-OBD-Werte; keine bestätigten B20DTH-Spezialparameter.": "Standard SAE OBD data; no verified B20DTH-specific parameters.",
+  "Antwortimport": "Response import",
+  "Vollständige positive OBD-Antworten (eine pro Zeile)": "Complete positive OBD responses (one per line)",
+  "Messrunden": "Measurement rounds",
+  "Standard-Motorendpunkt 7E0/7E8 dokumentiert; Fahrzeug sicher abgestellt, geeignete Umgebung.": "Standard engine endpoint 7E0/7E8 documented; vehicle safely parked in a suitable environment.",
+  "DPF-Daten lesen": "Read DPF data",
+  "Gemeldete DPF-PIDs": "Advertised DPF PIDs",
+  "Keine DPF-PIDs gemeldet. Keine Aussage über den Filterzustand.": "No DPF PIDs advertised. Filter condition unknown.",
+  "Regenerations-Trigger ist nicht automatisch Rußbeladung; mittlere Distanz ist nicht die Distanz seit letzter Regeneration.": "Regeneration trigger is not necessarily soot loading; average distance is not distance since last regeneration.",
+  "Steuergeräte-Fehlerspeicher": "Module fault memory",
+  "Nicht gemeldet": "Not reported",
+  "Einzelnes Steuergerät live lesen": "Read a single module live",
+  "Physischer Endpunkt und UDS-Dienst dokumentiert; Fahrzeug steht sicher, Motor aus.": "Physical endpoint and UDS service documented; safely parked, engine off.",
+  "Fehlerspeicher lesen": "Read fault memory",
+  "Nur gemeldete DTCs im Antwortumfang; kein vollständiger Fahrzeugscan und kein Löschen.": "Reported DTCs within response scope only; no full scan or clearing.",
+  "Nur dokumentierte Originalwerte und Auswahlwerte. Kein Schreiben.": "Documented original values and choices only. No writes.",
+  "HMI 2.5 und Ausstattung für gewählte Funktionen bestätigt.": "HMI 2.5 and hardware for selected functions confirmed.",
+  "Ölservice": "Oil service",
+  "Servicedatum": "Service date",
+  "Abgelesener Kilometerstand (km)": "Observed odometer (km)",
+  "Ölwechsel tatsächlich durchgeführt.": "Oil change actually completed.",
+  "Servicenachweis, kein Zurücksetzen des Ölzählers.": "Service record, no oil-life reset.",
+  "Unabhängige Implementierung. Keine OPL-Monitor-Codeübernahme. Keine ECU-Schreibzugriffe.": "Independent implementation. No OPL Monitor code copied. No ECU writes.",
+  "Funktionsübersicht": "Feature overview",
+  "Rückfahrkamera": "Rear view camera"
+})
