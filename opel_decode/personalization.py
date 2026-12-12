@@ -25,6 +25,8 @@ CATALOG={
     "voltage":("IPC","Batteriespannung",DASH,"dashboard"),
     "transmission_temp":("IPC","Getriebeöltemperatur",DASH,"dashboard"),
     "adblue":("IPC","AdBlue-Anzeige",DASH,"dashboard"),
+    "rear_camera":("HMI","Rückfahrkamera",(),"hmi"),
+    "touchpad":("HMI","Touchpad",(),"hmi"),
     "theme":("HMI","Anzeige-Design",(),"hmi"),
     "startup_logo":("HMI","Startlogo und Animation",(),"hmi"),
     "languages":("HMI","Zusätzliche Anzeigesprachen",(),"hmi"),
