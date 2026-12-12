@@ -761,3 +761,30 @@ EN.update({
   "Modelljahr": "Model year",
   "Privates Fahrzeugkürzel": "Private vehicle alias"
 })
+
+EN.update({
+  "Importierte Identitäten sind keine automatisch erkannten Steuergeräte.": "Imported identities are not automatically discovered modules.",
+  "Steuergerätepass derzeit für Insignia A MY2017.": "Passport currently scoped to Insignia A MY2017.",
+  "IPC-Live-Originalsicherung (JSON)": "IPC live baseline (JSON)",
+  "BCM-Identifikation (JSON)": "BCM identification (JSON)",
+  "BCM-Identifikation live lesen (Linux SocketCAN)": "Read BCM identity (Linux SocketCAN)",
+  "Nur drei dokumentierte Identifikations-DIDs. Keine Stellgliedtests.": "Three identification DIDs only. No actuator tests.",
+  "BCM-Endpunkt und DID-Unterstützung dokumentiert; Fahrzeug steht sicher, Motor aus.": "Documented BCM endpoint and DID support; safely parked, engine off.",
+  "BCM lesen": "Read BCM",
+  "Letzte BCM-Auslesung verwenden": "Use latest BCM read",
+  "Alle importierten Berichte gehören zu diesem Fahrzeug.": "All imported reports belong to this vehicle.",
+  "Fahrzeugzuordnung bestätigen.": "Confirm vehicle association.",
+  "Private Originaldaten im Pass; nicht öffentlich teilen.": "Private original data in passport; do not share publicly.",
+  "Älteren Steuergerätepass laden": "Load earlier ECU passport",
+  "Fünf unabhängige Originalexporte A/B/A/B/A vergleichen. Nur eine dokumentierte Komfort- oder Anzeigefunktion über einen unterstützten Weg ändern. Keine Codierung durch dieses Werkzeug.": "Compare five independent original exports A/B/A/B/A. Change only a documented comfort/display option via a supported method. No coding by this tool.",
+  "Gewünschte Funktion": "Desired feature",
+  "Nur diese Funktion wurde bewusst verändert; alle Berichte gehören zum gleichen Fahrzeug.": "Only this feature was intentionally changed; all reports belong to the same vehicle.",
+  "Fünf Sicherungen aus Personalization Studio laden und Versuchsablauf bestätigen.": "Load five Personalization Studio backups and confirm the experiment.",
+  "Wiederholte Zusammenhänge": "Repeated associations",
+  "Störfaktoren": "Confounders",
+  "Zusammenhang ist kein Beweis für einen schreibbaren Parameter.": "Association does not prove a writable parameter.",
+  "Virtuelle Ereignisse; keine Fahrzeugzustände oder echten Lichtbefehle.": "Virtual events only; no real vehicle states or lamp commands.",
+  "Experience-Projekt mit Lichtentwurf laden oder übernehmen.": "Load or select an Experience project with a light design.",
+  "Testszenario": "Test scenario",
+  "Am Replay-Ende wird die virtuelle Ausgabe beendet.": "Virtual output ends when replay ends."
+})
