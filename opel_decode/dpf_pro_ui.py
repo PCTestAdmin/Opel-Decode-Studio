@@ -6,6 +6,7 @@ import streamlit as st
 from . import dpf_pro as d, vgate_ble as ble, multibrand as v
 from .api import OpelMonitor
 from .ui_language import t
+from .audit_vault import parse_json
 
 def _save(data,name):
     st.download_button(t("JSON-Bericht speichern"),json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False),name+".json","application/json",key="dpf_pro_"+name)
@@ -52,7 +53,12 @@ def render():
             last_events=0
             def update(result):
                 nonlocal last_events
-                panel.metric(t("Zuletzt gemeldete Regeneration"),_status(result))
+                latest={}
+                for row in result["signals"]:
+                    latest[row["signal"]]=row
+                with panel.container():
+                    st.metric(t("Zuletzt gemeldete Regeneration"),_status(result))
+                    st.dataframe(pd.DataFrame(list(latest.values())),hide_index=True)
                 if len(result["events"])>last_events:
                     for event in result["events"][last_events:]:
                         if event["event"] in ("regeneration_started","regeneration_ended"):
@@ -69,18 +75,21 @@ def render():
         if len(imported)>50:raise ValueError("Maximum 50 files")
         incoming=[]
         for f in imported:
-            if f.size>v.MAX_FILE:raise ValueError("File exceeds 1 MiB")
-            value=v.loads(f.getvalue())
+            if f.size>16*1024*1024:raise ValueError("File exceeds 16 MiB")
+            value=parse_json(f.getvalue())
+            if not isinstance(value,dict):raise ValueError("Invalid history file")
             if value.get("schema")=="opel-dpf-pro-history-v1":
                 if value.get("profile",{}).get("sha256")!=profile["sha256"]:raise ValueError("Vehicle profile mismatch")
+                if not isinstance(value.get("recordings"),list) or len(value["recordings"])>50:raise ValueError("Invalid history recording list")
                 incoming.extend(value["recordings"])
             else:incoming.append(value)
+            if len(incoming)>50:raise ValueError("Maximum 50 incoming recordings")
         merged={r["sha256"]:r for r in recordings+[d.verify(r) for r in incoming]}
         recordings=d.history(profile,list(merged.values()))["recordings"]
         all_reports[profile["sha256"]]=recordings
     if not recordings:return
     history=d.history(profile,recordings)
-    selected=st.selectbox(t("Aufzeichnung"),list(range(len(recordings))),index=len(recordings)-1,format_func=lambda i:recordings[i]["captured_utc"],key="dpf_pro_selection")
+    selected=st.selectbox(t("Aufzeichnung"),list(range(len(recordings))),index=len(recordings)-1,format_func=lambda i:recordings[i]["captured_utc"],key="dpf_pro_selection_"+profile["sha256"])
     report=recordings[selected]
     result=d.analyze(report["samples"])
     st.metric(t("Zuletzt gemeldete Regeneration"),_status(result))
