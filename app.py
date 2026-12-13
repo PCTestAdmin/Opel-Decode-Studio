@@ -28,7 +28,7 @@ from opel_decode.monitor_ui import render as render_monitor
 from opel_decode.ui_shell import shell, dashboard, HOME
 from opel_decode import __version__
 
-st.set_page_config(page_title="Opel Decode Studio "+__version__, page_icon="OD", layout="wide")
+st.set_page_config(page_title="Opel Decode Studio "+__version__, page_icon=":material/speed:", layout="wide")
 page=shell()
 ROOT=Path(__file__).parent
 
