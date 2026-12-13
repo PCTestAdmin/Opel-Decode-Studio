@@ -2,7 +2,7 @@
 
 **Automotive diagnostics. IPC analysis. Safe change documentation.**
 
-Version 5.3.0 · Experience Edition | Python 3.10+ | Deutsch / English | Local-first
+Version 5.4.0 · Studio Edition | Python 3.10+ | Deutsch / English | Local-first
 
 An Opel-only workbench for authorized diagnostics across model generations, with a dedicated Insignia A UDD workflow.
 
@@ -11,6 +11,8 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 ---
 
 ## Explore the workbench
+
+- **New workspace design** – grouped navigation, searchable workspace selector, dashboard shortcuts, consistent graphite/teal styling and a redesigned UDD connection workflow.
 
 - **Opel Monitor Center** - DPF Monitor Pro BLE recording, regeneration status and history, standard DPF readback/import, module DTC reports and explicit endpoint reads, HMI change planning and oil service records.
 
@@ -36,7 +38,7 @@ An Opel-only workbench for authorized diagnostics across model generations, with
 1. Install Python 3.10 or later.
 2. Download and extract the project.
 3. Windows: run `start-windows.bat`. Linux/macOS: run `sh start-linux.sh`.
-4. Open http://127.0.0.1:8501 and choose **Sprache / Language**.
+4. Open http://127.0.0.1:8501 and choose **Sprache / Language**. Use the dashboard shortcuts or the grouped sidebar to open a workspace.
 
 ## Python SDK
 
