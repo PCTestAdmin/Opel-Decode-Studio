@@ -199,7 +199,7 @@ try:
             st.info(t("Eine eigene BIN-Datei auswählen. Sie bleibt im Speicher des lokalen Python-Prozesses."))
     else:
         st.header(t("Über Opel Decode Studio"))
-        st.markdown(t("**Version 5.3** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
+        st.markdown(t("**Version 5.4** · Python-Analyse-Engine, CLI und Streamlit-Workbench. Die bisherige HTML-Version bleibt separat verfügbar."))
         st.warning(t("Keine Herstellerdatenbank, keine ECU-Kennfeldidentifikation, keine Flash-/Codierfunktionen. Die Demo ist synthetisch und stellt keine tatsächliche Opel-CAN-Belegung dar."))
 except Exception as exc:
     st.error(str(exc))
