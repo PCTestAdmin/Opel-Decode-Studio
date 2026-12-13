@@ -62,7 +62,7 @@ def test_innovation_navigation():
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
-    app.sidebar.radio(key="workspace_id").set_value("Opel Experience Studio").run()
+    app.sidebar.selectbox(key="workspace_id").set_value("Opel Experience Studio").run()
     app.session_state["experience_vehicle"]=profile()
     app.run()
     for mode in ("ECU Passport","Coding Detective","Scenario Lab"):
