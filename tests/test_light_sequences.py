@@ -43,7 +43,7 @@ def test_editor_navigation():
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
-    app.sidebar.radio(key="workspace_id").set_value("Opel Personalization Studio").run()
+    app.sidebar.selectbox(key="workspace_id").set_value("Opel Personalization Studio").run()
     app.radio(key="personal_mode").set_value("Lichtsequenz-Editor").run()
     assert not app.exception and not app.error
     assert any("2.40 s"==x.value for x in app.metric)
