@@ -25,13 +25,11 @@ from shortcut_ui import render_shortcuts
 from opel_decode.experience_ui import render as render_experience
 from opel_decode.monitor_ui import render as render_monitor
 
-st.set_page_config(page_title="Opel Decode Studio 5.3", page_icon="⚡", layout="wide")
-st.title("⚡ Opel Decode Studio 5.3")
-st.caption("AUTOMOTIVE DATA WORKBENCH · LOCAL · READ-ONLY")
-st.sidebar.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
-st.sidebar.header(t("Analyse-Module"))
-page=st.sidebar.radio(t("Workspace"),["CAN / DBC Studio","Opel Vehicle Center","Opel Monitor Center","Opel Experience Studio","Opel Personalization Studio","Opel Coding Database","Diagnose / ISO-TP","ECU Binary Lab","Instrument Cluster Lab","Insignia A UDD Customizer","OPC & UDD Menu Studio","IPC Vorher / Nachher & Undo","IPC Safety Vault","IPC Evidence Lab","IPC Gesture Lab","Custom Shortcut Studio","Steering Button Learner","Steering Button Replay","Live Steering & Virtual IPC","CAN Flight Recorder","Vgate BLE Workshop Pro","Über das Tool"],format_func=t,key="workspace_id")
-st.sidebar.info(t("Optionaler lesender IPC-Zugriff über Vgate BLE oder Linux SocketCAN; keine ECU-Schreibfunktionen. Nur eigene oder autorisiert bereitgestellte Dateien verarbeiten."))
+from opel_decode.ui_shell import shell, dashboard, HOME
+from opel_decode import __version__
+
+st.set_page_config(page_title="Opel Decode Studio "+__version__, page_icon="OD", layout="wide")
+page=shell()
 ROOT=Path(__file__).parent
 
 def export(data,name):
@@ -74,7 +72,9 @@ def plot_signals(rows):
              ("Mittelwert",f"{d.value.mean():.3f}")])
 
 try:
-    if page=="CAN / DBC Studio":
+    if page==HOME:
+        dashboard()
+    elif page=="CAN / DBC Studio":
         st.header("CAN / DBC Signal Studio")
         st.caption(t("DBC-Definitionen liefern die Signalpositionen, Byte-Reihenfolge, Skalierung und Einheiten. Keine Opel-Signalbelegung wird geraten."))
         demo=st.checkbox(t("Synthetische Demo-Daten verwenden"),value=True)
