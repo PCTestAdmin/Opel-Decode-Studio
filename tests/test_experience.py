@@ -44,7 +44,7 @@ def test_experience_navigation():
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
     app=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=30).run()
-    app.sidebar.radio(key="workspace_id").set_value("Opel Experience Studio").run()
+    app.sidebar.selectbox(key="workspace_id").set_value("Opel Experience Studio").run()
     assert not app.exception and not app.error, [x.value for x in app.error]
     assert any(h.value=="Opel Experience Studio" for h in app.header)
     app.session_state["experience_vehicle"]=profile()
