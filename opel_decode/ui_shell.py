@@ -1,5 +1,7 @@
 """Application shell and design system. No diagnostic operations in this module."""
 from html import escape
+from functools import partial
+from .i18n import translate
 import streamlit as st
 from . import __version__
 from .ui_language import t
@@ -87,9 +89,10 @@ CSS="""
 </style>
 """
 
-def label(page):
+def label(page,language=None):
+    language=language or st.session_state.get("ui_language","de")
     pair=LABELS.get(page)
-    return pair[1 if st.session_state.get("ui_language")=="en" else 0] if pair else t(page)
+    return pair[1 if language=="en" else 0] if pair else translate(page,language)
 
 def go(page):
     if page not in PAGES:
@@ -101,10 +104,10 @@ def shell():
     with st.sidebar:
         st.markdown('<div class="ods-brand"><div class="ods-mark">OD</div><div><div class="ods-brand-title">Opel Decode</div><div class="ods-eyebrow">Studio / '+escape(__version__)+'</div></div></div>',unsafe_allow_html=True)
         st.selectbox("Sprache / Language",["de","en"],format_func=lambda code:{"de":"Deutsch","en":"English"}[code],key="ui_language")
-        page=st.selectbox(t("Arbeitsbereich suchen"),PAGES,format_func=label,key="workspace_id")
+        page=st.selectbox(t("Arbeitsbereich suchen"),PAGES,format_func=partial(label,language=st.session_state.get("ui_language","de")),key="workspace_id")
         st.button(label(HOME),icon=":material/dashboard:",key="nav_home",type="primary" if page==HOME else "secondary",use_container_width=True,on_click=go,args=(HOME,))
         for group,icon,pages in GROUPS:
-            with st.expander(t(group),expanded=page in pages,icon=icon):
+            with st.expander(t(group),expanded=page in pages):
                 for target in pages:
                     st.button(label(target),key="nav_"+target,type="primary" if page==target else "secondary",use_container_width=True,on_click=go,args=(target,))
         st.markdown('<div class="ods-sidebar-note"><span class="ods-dot"></span> '+escape(t("Lokale Anwendung · Nur Lesen"))+'<br>'+escape(t("Keine ECU-Schreibzugriffe"))+'</div>',unsafe_allow_html=True)
